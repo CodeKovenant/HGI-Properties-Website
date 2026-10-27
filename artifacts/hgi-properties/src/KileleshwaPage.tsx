@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, BedDouble, Building2, Check,
-  ChevronLeft, ChevronRight, Clock3, Compass, MapPin, Menu, ShieldCheck, X,
+  ChevronLeft, ChevronRight, Clock3, CookingPot, Droplets, MapPin,
+  Menu, PanelsTopLeft, ShieldCheck, Trees, Truck, Waves, Zap, X,
 } from 'lucide-react';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import interiorImage from './assets/feature-interior.jpg';
@@ -19,18 +20,16 @@ const gallery = [
   { image: heroImage, alt: 'Warmly lit Nairobi apartment building at twilight' },
 ];
 
-const features = [
-  'Spacious 2, 3 & 4 Bedroom Apartments',
-  'Contemporary Architectural Design',
-  'Premium Finishes and Fittings',
-  'Modern and Fully Fitted Kitchens',
-  'Large Balconies with Scenic Views',
-  'High-Speed Lifts',
-  'Ample Secure Parking',
-  '24/7 Security and CCTV',
-  'Backup Power and Water Supply',
-  'Well-Designed Common Areas',
-  'Landscaped Gardens',
+const amenityDetails = [
+  { title: 'Contemporary architecture', description: 'A considered architectural character, designed for modern living.', icon: PanelsTopLeft },
+  { title: 'Premium finishes', description: 'Premium finishes and fittings throughout the apartments.', icon: Check },
+  { title: 'Fitted kitchens', description: 'Modern kitchens, fully fitted for everyday use.', icon: CookingPot },
+  { title: 'Room to step outside', description: 'Large balconies with scenic views.', icon: Waves },
+  { title: 'High-speed lifts', description: 'Convenient vertical access throughout the development.', icon: Zap },
+  { title: 'Secure parking', description: 'Ample secure parking for residents.', icon: Truck },
+  { title: 'Security', description: '24/7 security supported by CCTV.', icon: ShieldCheck },
+  { title: 'Backup supply', description: 'Backup power and water supply.', icon: Droplets },
+  { title: 'Shared spaces', description: 'Well-designed common areas and landscaped gardens.', icon: Trees },
 ];
 
 const apartmentOptions = [
@@ -56,6 +55,7 @@ export default function KileleshwaPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [selectedType, setSelectedType] = useState('');
+  const [activeSection, setActiveSection] = useState('project');
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -78,6 +78,17 @@ export default function KileleshwaPage() {
         else description.content = previousDescription;
       }
     };
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = ['project', 'design', 'layouts', 'gallery', 'location', 'property-enquiry'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter((section): section is HTMLElement => !!section);
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.15, 0.35] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   function scrollGallery(direction: number) {
@@ -210,7 +221,7 @@ export default function KileleshwaPage() {
           </button>
           <nav id="detail-navigation" className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
             <a href="/">Home</a><a href="/#about">About Us</a><a className="active" href="/#developments" aria-current="page">Our Developments</a><a href="/#locations">Locations</a><a href="/#why-hgi">Why HGI</a><a href="/#contact">Contact</a>
-            <a className="nav-cta" href="#property-enquiry">Enquire now <ArrowRight size={12} /></a>
+            <a className="nav-cta" href="#property-enquiry">Book a viewing <ArrowRight size={12} /></a>
           </nav>
         </div>
       </header>
@@ -228,14 +239,14 @@ export default function KileleshwaPage() {
           <p className="detail-location"><MapPin size={14} /> Kileleshwa, Nairobi</p>
           <p className="detail-lede">A premium residential development offering contemporary apartments in one of Nairobi’s most sought-after neighbourhoods. Designed for modern living with exceptional attention to detail.</p>
           <div className="detail-hero-actions">
-            <a className="button-gold" href="#property-enquiry">Enquire now <ArrowRight size={13} /></a>
+            <a className="button-gold" href="#property-enquiry">Book a viewing <ArrowRight size={13} /></a>
             <button className="button-outline" type="button" onClick={downloadBrochure}><ArrowDownToLine size={13} /> Download brochure</button>
           </div>
         </div>
         <span className="detail-status">Completed</span>
       </section>
 
-      <section className="gallery-section" aria-label="Property photo gallery">
+      <section className="gallery-section" id="gallery" aria-label="Property photo gallery">
         <div className="container gallery-row">
           <button className="gallery-arrow" type="button" onClick={() => scrollGallery(-1)} aria-label="Show previous photos"><ChevronLeft size={18} /></button>
           <div className="gallery-track" ref={galleryRef} tabIndex={0} aria-label="Gallery photos; scroll horizontally">
@@ -248,34 +259,80 @@ export default function KileleshwaPage() {
         </div>
       </section>
 
-      <section className="detail-overview">
+      <nav className="property-section-nav" aria-label="On this page">
+        <div className="container property-section-nav-inner">
+          <span className="property-nav-title">HGI Kileleshwa</span>
+          <div className="property-nav-links">
+            {[
+              ['project', 'Overview'],
+              ['design', 'Design & amenities'],
+              ['layouts', 'Apartment layouts'],
+              ['gallery', 'Gallery'],
+              ['location', 'Location'],
+              ['property-enquiry', 'Viewing'],
+            ].map(([id, label]) => (
+              <a key={id} href={`#${id}`} className={activeSection === id ? 'active' : ''} aria-current={activeSection === id ? 'location' : undefined}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </nav>
+
+      <section className="detail-overview" id="project">
         <div className="container">
           <div className="overview-grid">
             <div className="overview-copy">
-              <p className="section-label">Overview</p>
+              <p className="section-label">At a glance</p>
               <h2>Modern Living in the Heart of Kileleshwa</h2>
               <p>HGI Kileleshwa Apartments offer a refined blend of modern architecture, spacious interiors and premium finishes. Located in a serene and secure environment, this development is designed for families and professionals seeking a prestigious address with convenient access to key destinations across Nairobi.</p>
             </div>
-            <div className="fact-strip" aria-label="Development facts">
-              <div><HouseIcon /><span>Residential<br />Apartments</span></div>
-              <div><Check size={22} /><span>Completed<br />Development</span></div>
-              <div><MapPin size={22} /><span>Kileleshwa,<br />Nairobi</span></div>
-              <div><Building2 size={22} /><span>Premium<br />Development</span></div>
+            <div className="fact-strip" aria-label="HGI Kileleshwa at a glance">
+              <div><Check size={21} /><strong>Completed</strong><span>Development status</span></div>
+              <div><MapPin size={21} /><strong>Kileleshwa</strong><span>Location</span></div>
+              <div><Building2 size={21} /><strong>Residential</strong><span>Apartments</span></div>
+              <div><BedDouble size={21} /><strong>2 / 3 / 4</strong><span>Bedroom layouts</span></div>
             </div>
-          </div>
-          <div className="feature-detail-grid">
-            <div className="feature-list-wrap">
-              <p className="section-label">Key Features</p>
-              <ul className="detail-feature-list">
-                {features.map((feature, index) => <li key={feature}><span className="feature-icon">{index < 5 ? <Building2 size={16} /> : index === 7 ? <ShieldCheck size={16} /> : index === 10 ? <Compass size={16} /> : <Check size={16} />}</span>{feature}</li>)}
-              </ul>
-            </div>
-            <img className="overview-image" src={interiorImage} alt="Spacious apartment living area with contemporary finishes" loading="lazy" />
           </div>
         </div>
       </section>
 
-      <section className="apartment-section">
+      <section className="design-section" id="design">
+        <div className="container">
+          <div className="design-story">
+            <div className="design-story-photo">
+              <img src={interiorImage} alt="Spacious apartment living area with contemporary finishes" loading="lazy" />
+              <span className="photo-caption">Architecture · Interiors · Detail</span>
+            </div>
+            <div className="design-story-copy">
+              <p className="section-label">The design story</p>
+              <h2>Considered in every detail.</h2>
+              <p>Contemporary architecture sets the tone. Inside, spacious living areas, premium finishes and fittings, and modern fully fitted kitchens bring a refined ease to everyday life.</p>
+              <p>Large balconies extend the living space outward, with scenic views completing the picture. Every element is drawn from the character of HGI Kileleshwa itself.</p>
+              <a className="design-story-link" href="#layouts">Explore the apartment layouts <ArrowRight size={13} /></a>
+            </div>
+          </div>
+          <div className="amenities-heading">
+            <div>
+              <p className="section-label">The details that matter</p>
+              <h2>Made for everyday living</h2>
+            </div>
+            <p>A closer look at the features and shared spaces at HGI Kileleshwa.</p>
+          </div>
+          <div className="amenity-grid">
+            {amenityDetails.map(({ title, description, icon: Icon }, index) => (
+              <article className="amenity-card" key={title}>
+                <span className="amenity-index">0{index + 1}</span>
+                <span className="amenity-icon"><Icon size={19} strokeWidth={1.55} /></span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="apartment-section" id="layouts">
         <div className="container">
           <div className="apartment-heading">
             <div><p className="section-label">Apartment Options</p><h2>Find a layout that fits your life</h2></div>
@@ -294,7 +351,7 @@ export default function KileleshwaPage() {
         </div>
       </section>
 
-      <section className="connectivity-section">
+      <section className="connectivity-section" id="location">
         <div className="container connectivity-grid">
           <div className="connectivity-copy">
             <p className="section-label">Location &amp; Connectivity</p>
@@ -315,9 +372,9 @@ export default function KileleshwaPage() {
       <section className="property-enquiry" id="property-enquiry">
         <div className="enquiry-image"><img src={heroImage} alt="HGI residential development at dusk" loading="lazy" /><div className="enquiry-image-caption"><span>HGI</span><small>Properties</small></div></div>
         <div className="property-form-panel">
-          <p className="section-label">Make an enquiry</p>
-          <h2>Interested in HGI Kileleshwa Apartments?</h2>
-          <p>Talk to our team or request a brochure for more information.</p>
+          <p className="section-label">Arrange a viewing</p>
+          <h2>See HGI Kileleshwa for yourself.</h2>
+          <p>Share your details and our team can help with your viewing enquiry.</p>
           <form className="property-form" onSubmit={submitEnquiry} onChange={() => setMessage('')}>
             <label className="sr-only" htmlFor="property-name">Full name</label><input id="property-name" name="name" placeholder="Full Name" autoComplete="name" required minLength={2} />
             <label className="sr-only" htmlFor="property-phone">Phone number</label><input id="property-phone" name="phone" type="tel" placeholder="Phone Number" autoComplete="tel" required minLength={7} />
@@ -345,8 +402,4 @@ export default function KileleshwaPage() {
       </footer>
     </main>
   );
-}
-
-function HouseIcon() {
-  return <Building2 size={22} aria-hidden="true" />;
 }
