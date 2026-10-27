@@ -21,17 +21,22 @@ const developments = [
   {
     title: 'HGI LAVINGTON RESIDENCES', area: 'Lavington, Nairobi', image: lavingtonImage,
     description: 'Contemporary residences designed for refined urban living.',
-    features: ['Residential', 'Completed', 'Lavington'],
+    features: ['Residential', 'Completed', 'Lavington'], href: '#contact',
   },
   {
     title: 'HGI KILELESHWA APARTMENTS', area: 'Kileleshwa, Nairobi', image: kileleshwaImage,
     description: 'A distinguished development in a prime location with exceptional connectivity.',
-    features: ['Residential', 'Completed', 'Kileleshwa'],
+    features: ['Residential', 'Completed', 'Kileleshwa'], href: '/developments/kileleshwa-apartments',
   },
   {
     title: 'HGI KILIMANI RESIDENCES', area: 'Kilimani, Nairobi', image: kilimaniImage,
     description: 'A vibrant development offering residential and commercial spaces.',
-    features: ['Residential', 'Completed', 'Kilimani'],
+    features: ['Residential', 'Completed', 'Kilimani'], href: '#contact',
+  },
+  {
+    title: 'EMERALD BAY RESIDENCES', area: 'Nairobi, Kenya', image: heroImage,
+    description: 'A high-rise residential community with curved green balconies and resort-style shared spaces.',
+    features: ['346 Homes', 'G+17 Floors', 'Nairobi'], href: '/developments/emerald-bay',
   },
 ];
 
@@ -133,7 +138,7 @@ function HomePage() {
                   <div className="meta-line">
                     {project.features.map((feature) => <span key={feature}><Check size={9} /> {feature}</span>)}
                   </div>
-                  <a className="button-gold small-gold" href={project.title.includes('KILELESHWA') ? '/developments/kileleshwa-apartments' : '#contact'} aria-label={`View ${project.title}`}>View development <ArrowRight size={11} /></a>
+                  <a className="button-gold small-gold" href={project.href} aria-label={`View ${project.title}`}>View development <ArrowRight size={11} /></a>
                 </div>
                 <span className="sr-only">Development {index + 1}</span>
               </article>
