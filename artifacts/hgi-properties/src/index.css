@@ -400,6 +400,157 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .amenity-card { padding-inline: 10px; }
 }
 
+/* Readability pass: raise supporting text and controls across the HGI site. */
+body { font-size: 16px; }
+.brand-caption { font-size: 9px; }
+.nav-links a { font-size: 12px; }
+.nav-cta, .button-gold, .button-outline { font-size: 11px; min-height: 40px; }
+.eyebrow, .detail-eyebrow, .section-label { font-size: 10px; }
+.hero-copy { font-size: 15px; }
+.about-copy { font-size: 14px; }
+.text-link { font-size: 11px; }
+.section-head p, .locations-intro, .why-intro { font-size: 13px; }
+.badge { font-size: 10px; }
+.development-body h3 { font-size: 16px; }
+.location-line { font-size: 12px; }
+.development-body p { font-size: 13px; line-height: 1.55; }
+.meta-line { font-size: 11px; }
+.small-gold { min-height: 32px; font-size: 10px; }
+.impact-label { font-size: 11px; }
+.location-content h3 { font-size: 17px; }
+.location-content p { font-size: 12px; line-height: 1.5; }
+.location-content span { font-size: 10px; }
+.feature-copy > p:not(.section-label), .panorama p { font-size: 14px; }
+.feature-point { font-size: 11px; line-height: 1.4; }
+.why-item h3 { font-size: 14px; }
+.why-item p { font-size: 12px; line-height: 1.55; }
+.contact-form-wrap h2 { font-size: 23px; }
+.contact-form-wrap > p, .contact-aside p { font-size: 12px; line-height: 1.55; }
+.contact-aside h3 { font-size: 15px; }
+.enquiry-form input, .enquiry-form select, .enquiry-form textarea { font-size: 14px; }
+.enquiry-form input, .enquiry-form select { height: 38px; }
+.enquiry-form textarea { min-height: 64px; }
+.enquiry-form button { min-height: 38px; }
+.form-message { font-size: 12px; }
+.whatsapp-link { font-size: 10px; }
+.footer-blurb, .footer-links a, .footer-contact p { font-size: 11px; }
+.footer h3 { font-size: 12px; }
+.footer-bottom { font-size: 10px; }
+
+.detail-breadcrumb { font-size: 12px; }
+.back-link, .detail-location { font-size: 12px; }
+.detail-lede { font-size: 15px; line-height: 1.65; }
+.detail-status { font-size: 10px; }
+.property-nav-title { font-size: 15px; }
+.property-nav-links a { font-size: 12px; }
+.overview-copy h2, .apartment-heading h2, .connectivity-copy h2 { font-size: 27px; }
+.overview-copy > p:last-child { font-size: 14px; line-height: 1.7; }
+.fact-strip > div { font-size: 11px; }
+.fact-strip strong { font-size: 15px; }
+.fact-strip span { font-size: 11px; }
+.photo-caption { font-size: 10px; }
+.design-story-copy > p:not(.section-label) { font-size: 14px; line-height: 1.7; }
+.design-story-link { font-size: 11px; }
+.amenities-heading > p { font-size: 13px; }
+.amenity-card h3 { font-size: 16px; }
+.amenity-card p { font-size: 12px; line-height: 1.55; }
+.apartment-heading > p { font-size: 13px; line-height: 1.55; }
+.apartment-meta { font-size: 10px; }
+.apartment-card h3 { font-size: 16px; }
+.apartment-card-copy > p:not(.apartment-meta) { font-size: 13px; line-height: 1.5; }
+.apartment-link { min-height: 36px; font-size: 11px; }
+.connectivity-copy > p:not(.section-label) { font-size: 13px; line-height: 1.55; }
+.travel-facts strong { font-size: 16px; }
+.travel-facts span { font-size: 11px; }
+.map-link { min-height: 36px; font-size: 11px; }
+.property-form-panel h2 { font-size: 27px; }
+.property-form-panel > p:not(.section-label) { font-size: 13px; line-height: 1.5; }
+.property-form input, .property-form select, .property-form textarea { font-size: 14px; padding: 10px; }
+.property-form input, .property-form select { height: 42px; }
+.property-form textarea { min-height: 68px; }
+.property-form button { min-height: 38px; }
+.property-form .form-message { font-size: 12px; }
+.enquiry-or { font-size: 11px; }
+.property-whatsapp { min-height: 38px; font-size: 10px; }
+
+@media (max-width: 850px) {
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 11px; }
+  .nav-cta { font-size: 10px; }
+}
+
+@media (max-width: 640px) {
+  .brand-caption { font-size: 8px; }
+  .nav-links a { font-size: 15px; }
+  .nav-cta, .button-gold, .button-outline { font-size: 12px; min-height: 42px; }
+  .hero-actions .button-gold, .hero-actions .button-outline,
+  .detail-hero-actions .button-gold, .detail-hero-actions .button-outline { padding-inline: 9px; }
+  .eyebrow, .detail-eyebrow, .section-label { font-size: 10px; }
+  .hero-copy, .about-copy { font-size: 14px; line-height: 1.6; }
+  .section-head p, .locations-intro, .why-intro { font-size: 13px; line-height: 1.5; }
+  .development-body h3 { font-size: 15px; }
+  .development-body p { font-size: 13px; }
+  .location-line, .meta-line { font-size: 11px; }
+  .development-photo { min-height: 220px; }
+  .impact-label { font-size: 11px; }
+  .location-card { height: 180px; }
+  .location-content h3 { font-size: 15px; }
+  .location-content p { font-size: 12px; }
+  .location-content span { font-size: 10px; }
+  .feature-points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .feature-point { font-size: 11px; }
+  .why-item h3 { font-size: 14px; }
+  .why-item p { font-size: 12px; }
+  .panorama p { font-size: 14px; }
+  .contact-form-wrap > p, .contact-aside p { font-size: 13px; }
+  .enquiry-form input, .enquiry-form select, .enquiry-form textarea { font-size: 16px; }
+  .contact-aside h3 { font-size: 16px; }
+  .whatsapp-link { font-size: 11px; }
+  .footer-blurb, .footer-links a, .footer-contact p { font-size: 12px; }
+  .footer h3 { font-size: 13px; }
+  .footer-bottom { font-size: 10px; }
+
+  .detail-breadcrumb { font-size: 10px; }
+  .back-link, .detail-location { font-size: 12px; }
+  .detail-lede { font-size: 14px; }
+  .detail-status { font-size: 10px; }
+  .property-nav-links a { font-size: 12px; }
+  .overview-copy > p:last-child { font-size: 14px; line-height: 1.65; }
+  .fact-strip > div { font-size: 10px; }
+  .fact-strip strong { font-size: 13px; }
+  .fact-strip span { font-size: 10px; }
+  .photo-caption { font-size: 9px; }
+  .design-story-copy > p:not(.section-label) { font-size: 14px; }
+  .design-story-link { font-size: 11px; }
+  .amenities-heading > p { font-size: 13px; }
+  .amenity-card h3 { font-size: 14px; }
+  .amenity-card p { font-size: 12px; }
+  .apartment-heading > p { font-size: 13px; }
+  .apartment-meta { font-size: 10px; }
+  .apartment-card h3 { font-size: 15px; }
+  .apartment-card-copy > p:not(.apartment-meta) { font-size: 12px; }
+  .apartment-link { font-size: 11px; }
+  .connectivity-copy > p:not(.section-label) { font-size: 13px; }
+  .travel-facts strong { font-size: 15px; }
+  .travel-facts span { font-size: 10px; }
+  .map-link { font-size: 11px; }
+  .property-form-panel h2 { font-size: 24px; }
+  .property-form-panel > p:not(.section-label) { font-size: 13px; }
+  .property-form input, .property-form select, .property-form textarea { font-size: 16px; }
+  .property-form .form-message { font-size: 12px; }
+  .enquiry-or { font-size: 11px; }
+  .property-whatsapp { font-size: 11px; }
+}
+
+@media (max-width: 380px) {
+  .hero-copy { font-size: 13px; }
+  .development-body p { font-size: 12px; }
+  .location-content p { font-size: 11px; }
+  .property-nav-links a { font-size: 11px; }
+  .fact-strip > div { font-size: 9px; }
+  .amenity-card p { font-size: 11px; }
+}
+
 /* Kileleshwa development profile */
 .detail-page { background: var(--paper); }
 .detail-page .nav-links a.active { color: var(--gold); position: relative; }
