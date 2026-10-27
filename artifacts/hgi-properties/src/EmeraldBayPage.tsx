@@ -1,22 +1,29 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight, ArrowUp, ArrowUpRight, BedDouble, Building2, Check,
-  ChevronLeft, ChevronRight, Clock3, Droplets, Leaf, MapPin, Menu,
-  ShieldCheck, Trees, Users, Waves, X, Zap,
+  ChevronLeft, ChevronRight, Droplets, Leaf, Mail, MapPin, Menu,
+  PhoneCall, ShieldCheck, Trees, Users, Waves, X, Zap,
 } from 'lucide-react';
-import heroImage from './assets/hero-nairobi.jpg';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import lavingtonImage from './assets/property-lavington.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
+import emeraldLogo from './assets/emerald-bay-logo.png';
+import towerImage from './assets/emerald-bay-tower.jpg';
+import aerialImage from './assets/emerald-bay-aerial.jpg';
+import lobbyImage from './assets/emerald-bay-lobby.jpg';
+import gymImage from './assets/emerald-bay-gym.jpg';
+import playAreaImage from './assets/emerald-bay-play-area.jpg';
+import poolImage from './assets/emerald-bay-pool.jpg';
 
 const gallery = [
-  { image: heroImage, alt: 'Emerald Bay residential tower at dusk' },
+  { image: towerImage, alt: 'Emerald Bay residential tower and landscaped grounds' },
   { image: interiorImage, alt: 'Bright contemporary apartment living area' },
-  { image: kileleshwaImage, alt: 'Residential tower and landscaped grounds' },
-  { image: lavingtonImage, alt: 'Modern apartment building exterior' },
-  { image: kilimaniImage, alt: 'Nairobi residential development' },
+  { image: gymImage, alt: 'Emerald Bay fitness and wellness room' },
+  { image: playAreaImage, alt: 'Emerald Bay shaded children’s play area' },
+  { image: lobbyImage, alt: 'Emerald Bay residential lobby entrance' },
+  { image: poolImage, alt: 'Emerald Bay swimming pool' },
   { image: neighborhoodImage, alt: 'Green residential neighbourhood in Nairobi' },
 ];
 
@@ -138,7 +145,7 @@ export default function EmeraldBayPage() {
         <a href="/">Home</a><ChevronRight size={11} /><a href="/#developments">Our Developments</a><ChevronRight size={11} /><span aria-current="page">Emerald Bay</span>
       </nav>
 
-      <section className="emerald-hero" style={{ backgroundImage: `url(${heroImage})` }}>
+      <section className="emerald-hero" style={{ backgroundImage: `url(${towerImage})` }}>
         <div className="emerald-hero-shade" />
         <div className="container emerald-hero-content">
           <p className="detail-eyebrow">Emerald Bay residential project · Kenya</p>
@@ -217,7 +224,7 @@ export default function EmeraldBayPage() {
             </div>
           </div>
           <figure className="emerald-plan-photo">
-            <img src={neighborhoodImage} alt="Landscaped grounds among contemporary Nairobi residences" loading="lazy" />
+            <img src={aerialImage} alt="Aerial view of Emerald Bay’s residential tower and landscaped grounds" loading="lazy" />
             <figcaption>Landscaped shared spaces</figcaption>
           </figure>
         </div>
@@ -261,21 +268,22 @@ export default function EmeraldBayPage() {
             ))}
           </div>
           <div className="emerald-gallery-grid">
-            <figure><img src={kileleshwaImage} alt="Contemporary residential building exterior" loading="lazy" /><figcaption>Distinctive architecture</figcaption></figure>
-            <figure><img src={lavingtonImage} alt="Green landscaped residential courtyard" loading="lazy" /><figcaption>Landscaped community</figcaption></figure>
-            <figure><img src={kilimaniImage} alt="Modern high-rise residential development" loading="lazy" /><figcaption>City living, thoughtfully planned</figcaption></figure>
+            <figure><img src={poolImage} alt="Emerald Bay swimming pool and sun terrace" loading="lazy" /><figcaption>Pool & sun terrace</figcaption></figure>
+            <figure><img src={playAreaImage} alt="Emerald Bay shaded children’s play area" loading="lazy" /><figcaption>Space for play</figcaption></figure>
+            <figure><img src={gymImage} alt="Emerald Bay fitness and wellness room" loading="lazy" /><figcaption>Fitness & wellbeing</figcaption></figure>
           </div>
         </div>
       </section>
 
-      <section className="emerald-contact" id="emerald-enquiry">
+      <section className="emerald-contact" id="emerald-enquiry" style={{ backgroundImage: `url(${lobbyImage})` }}>
         <div className="container emerald-contact-grid">
           <div className="emerald-contact-copy">
-            <p className="section-label">Make an enquiry</p>
-            <h2>Interested in Emerald Bay?</h2>
-            <p>Talk to the sales team for more information about residences, project specifications and arranging a private viewing.</p>
-            <a href="mailto:info@emeraldbay-nairobi.com"><span className="emerald-icon"><MapPin size={17} /></span>info@emeraldbay-nairobi.com</a>
-            <a href="tel:+254700111222"><span className="emerald-icon"><Clock3 size={17} /></span>+254 700 111 222</a>
+            <img className="emerald-project-logo" src={emeraldLogo} alt="Emerald Bay" />
+            <p className="section-label">Private viewing</p>
+            <h2>Schedule a private viewing.</h2>
+            <p>Request the project brochure, residence details and a one-to-one viewing with the Emerald Bay sales team.</p>
+            <a href="mailto:info@emeraldbay-nairobi.com"><span className="emerald-icon"><Mail size={17} /></span>info@emeraldbay-nairobi.com</a>
+            <a href="tel:+254700111222"><span className="emerald-icon"><PhoneCall size={17} /></span>+254 700 111 222</a>
             <a href="https://www.google.com/maps/search/?api=1&query=Nairobi%2C+Kenya" target="_blank" rel="noreferrer"><span className="emerald-icon"><MapPin size={17} /></span>Nairobi, Kenya <ArrowUpRight size={12} /></a>
           </div>
           <form className="emerald-form" onSubmit={submitEnquiry}>
@@ -295,7 +303,7 @@ export default function EmeraldBayPage() {
               </label>
             </div>
             <label>Message<textarea name="message" rows={3} placeholder="Tell us how we can help." /></label>
-            <button className="button-gold" type="submit">Send enquiry <ArrowRight size={13} /></button>
+            <button className="button-gold" type="submit">Request a private viewing <ArrowRight size={13} /></button>
             {formMessage && <p className="emerald-form-message" role="status">{formMessage}</p>}
           </form>
         </div>
