@@ -9,6 +9,7 @@ import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
+import KileleshwaPage from './KileleshwaPage';
 
 const navItems = [
   ['Home', '#home'], ['About Us', '#about'], ['Our Developments', '#developments'],
@@ -41,6 +42,11 @@ const locations = [
 ];
 
 function App() {
+  if (window.location.pathname === '/developments/kileleshwa-apartments') return <KileleshwaPage />;
+  return <HomePage />;
+}
+
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
   const [submitError, setSubmitError] = useState(false);
@@ -125,7 +131,7 @@ function App() {
                   <div className="meta-line">
                     {project.features.map((feature) => <span key={feature}><Check size={9} /> {feature}</span>)}
                   </div>
-                  <a className="button-gold small-gold" href="#contact" aria-label={`View ${project.title}`}>View development <ArrowRight size={11} /></a>
+                  <a className="button-gold small-gold" href={project.title.includes('KILELESHWA') ? '/developments/kileleshwa-apartments' : '#contact'} aria-label={`View ${project.title}`}>View development <ArrowRight size={11} /></a>
                 </div>
                 <span className="sr-only">Development {index + 1}</span>
               </article>
@@ -150,7 +156,7 @@ function App() {
           <p className="locations-intro">We develop in carefully selected neighbourhoods where location, lifestyle and long-term value come together.</p>
           <div className="location-grid">
             {locations.map((location) => (
-              <a className="location-card" href="#contact" key={location.title} style={{ '--location-image': `url(${location.image})` } as CSSProperties}>
+              <a className="location-card" href={location.title === 'KILELESHWA' ? '/developments/kileleshwa-apartments' : '#contact'} key={location.title} style={{ '--location-image': `url(${location.image})` } as CSSProperties}>
                 <div className="location-content">
                   <h3>{location.title}</h3>
                   <p>{location.body}</p>
@@ -174,7 +180,7 @@ function App() {
             <div className="feature-point"><Trees size={16} /><span>Quality<br />Finishes</span></div>
             <div className="feature-point"><ShieldCheck size={16} /><span>Secure<br />Living</span></div>
           </div>
-          <a className="button-gold" href="#contact">Explore development <ArrowRight size={12} /></a>
+          <a className="button-gold" href="/developments/kileleshwa-apartments">Explore development <ArrowRight size={12} /></a>
         </div>
       </section>
 
