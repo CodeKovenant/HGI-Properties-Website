@@ -10,6 +10,7 @@ import kilimaniImage from './assets/property-kilimani.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import KileleshwaPage from './KileleshwaPage';
+import EmeraldBayPage from './EmeraldBayPage';
 
 const navItems = [
   ['Home', '#home'], ['About Us', '#about'], ['Our Developments', '#developments'],
@@ -43,6 +44,7 @@ const locations = [
 
 function App() {
   if (window.location.pathname === '/developments/kileleshwa-apartments') return <KileleshwaPage />;
+  if (window.location.pathname === '/developments/emerald-bay') return <EmeraldBayPage />;
   return <HomePage />;
 }
 
