@@ -10,6 +10,8 @@ import kilimaniImage from './assets/property-kilimani.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import KileleshwaPage from './KileleshwaPage';
+import EmeraldBayPage from './EmeraldBayPage';
+import emeraldBayImage from './assets/emerald-bay-exterior.webp';
 
 const navItems = [
   ['Home', '#home'], ['About Us', '#about'], ['Our Developments', '#developments'],
@@ -20,17 +22,22 @@ const developments = [
   {
     title: 'HGI LAVINGTON RESIDENCES', area: 'Lavington, Nairobi', image: lavingtonImage,
     description: 'Contemporary residences designed for refined urban living.',
-    features: ['Residential', 'Completed', 'Lavington'],
+    features: ['Residential', 'Completed', 'Lavington'], badge: 'COMPLETED', href: '#contact',
   },
   {
     title: 'HGI KILELESHWA APARTMENTS', area: 'Kileleshwa, Nairobi', image: kileleshwaImage,
     description: 'A distinguished development in a prime location with exceptional connectivity.',
-    features: ['Residential', 'Completed', 'Kileleshwa'],
+    features: ['Residential', 'Completed', 'Kileleshwa'], badge: 'COMPLETED', href: '/developments/kileleshwa-apartments',
   },
   {
     title: 'HGI KILIMANI RESIDENCES', area: 'Kilimani, Nairobi', image: kilimaniImage,
     description: 'A vibrant development offering residential and commercial spaces.',
-    features: ['Residential', 'Completed', 'Kilimani'],
+    features: ['Residential', 'Completed', 'Kilimani'], badge: 'COMPLETED', href: '#contact',
+  },
+  {
+    title: 'EMERALD BAY RESIDENCES', area: 'Nairobi, Kenya', image: emeraldBayImage,
+    description: 'A high-rise residential project shaped by planted balconies and shared lifestyle spaces.',
+    features: ['346 residences', 'G+17 floors', 'Nairobi'], badge: 'PROJECT PROFILE', href: '/developments/emerald-bay',
   },
 ];
 
@@ -42,6 +49,7 @@ const locations = [
 ];
 
 function App() {
+  if (window.location.pathname === '/developments/emerald-bay') return <EmeraldBayPage />;
   if (window.location.pathname === '/developments/kileleshwa-apartments') return <KileleshwaPage />;
   return <HomePage />;
 }
@@ -122,7 +130,7 @@ function HomePage() {
               <article className="development-card" key={project.title}>
                 <div className="development-photo">
                   <img src={project.image} alt={`${project.area} residential development`} loading="lazy" />
-                  <span className="badge">COMPLETED</span>
+                  <span className="badge">{project.badge}</span>
                 </div>
                 <div className="development-body">
                   <h3>{project.title}</h3>
@@ -131,7 +139,7 @@ function HomePage() {
                   <div className="meta-line">
                     {project.features.map((feature) => <span key={feature}><Check size={9} /> {feature}</span>)}
                   </div>
-                  <a className="button-gold small-gold" href={project.title.includes('KILELESHWA') ? '/developments/kileleshwa-apartments' : '#contact'} aria-label={`View ${project.title}`}>View development <ArrowRight size={11} /></a>
+                  <a className="button-gold small-gold" href={project.href} aria-label={`View ${project.title}`}>View development <ArrowRight size={11} /></a>
                 </div>
                 <span className="sr-only">Development {index + 1}</span>
               </article>
