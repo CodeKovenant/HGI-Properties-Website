@@ -1123,12 +1123,12 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .location-image,
 .hgi-home-redesign .feature-photo img,
 .hgi-home-redesign .home-contact-image {
-  filter: brightness(1.16) saturate(1.04);
+  filter: brightness(1.20) saturate(1.04);
 }
 .hgi-home-redesign .hero::before {
   z-index: 0;
-  -webkit-backdrop-filter: brightness(1.16);
-  backdrop-filter: brightness(1.16);
+  -webkit-backdrop-filter: brightness(1.20);
+  backdrop-filter: brightness(1.20);
 }
 
 .hgi-home-redesign .hero-content { position: relative; z-index: 1; }
