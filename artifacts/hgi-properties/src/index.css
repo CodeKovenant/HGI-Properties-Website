@@ -1118,19 +1118,51 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .footer-contact a:hover,
 .hgi-home-redesign .footer-contact a:focus-visible { color: #e1c681; }
 
-/* Homepage image treatment: brighter listing photos with softly blurred full-width backdrops */
+/* Homepage image treatment: brighter photos with blur limited to copy backdrops */
 .hgi-home-redesign .development-photo img,
 .hgi-home-redesign .location-image,
 .hgi-home-redesign .feature-photo img {
   filter: brightness(1.12) saturate(1.04);
 }
 .hgi-home-redesign .hero::before {
-  -webkit-backdrop-filter: brightness(1.14) blur(4px);
-  backdrop-filter: brightness(1.14) blur(4px);
+  z-index: 0;
+  -webkit-backdrop-filter: brightness(1.14);
+  backdrop-filter: brightness(1.14);
 }
+.hgi-home-redesign .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(255,255,255,.01);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 44%, rgba(0,0,0,.72) 56%, transparent 74%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 44%, rgba(0,0,0,.72) 56%, transparent 74%);
+}
+.hgi-home-redesign .hero-content { position: relative; z-index: 1; }
 .hgi-home-redesign .home-contact-image {
-  filter: brightness(1.14) blur(4px);
-  transform: scale(1.025);
+  filter: brightness(1.14);
+  transform: none;
+}
+.hgi-home-redesign .home-contact-shade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,255,255,.01);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 44%, rgba(0,0,0,.72) 56%, transparent 74%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 44%, rgba(0,0,0,.72) 56%, transparent 74%);
+}
+.hgi-home-redesign .home-contact { min-height: 340px; }
+@media (max-width: 640px) {
+  .hgi-home-redesign .home-contact { min-height: 270px; }
+}
+@media (max-width: 440px) {
+  .hgi-home-redesign .home-contact { min-height: 300px; }
 }
 
 /* Navigation spacing polish: give each horizontal link more room */
