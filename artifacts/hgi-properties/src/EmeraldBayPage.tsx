@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowRight, ArrowUp, ArrowUpRight, BedDouble, Building2, Check,
-  ChevronLeft, ChevronRight, Droplets, Leaf, Mail, MapPin, Menu,
+  ChevronDown, ChevronLeft, ChevronRight, Droplets, Leaf, Mail, MapPin, Menu,
   PhoneCall, ShieldCheck, Trees, Users, Waves, X, Zap,
 } from 'lucide-react';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
@@ -9,7 +9,6 @@ import kilimaniImage from './assets/property-kilimani.jpg';
 import lavingtonImage from './assets/property-lavington.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
-import emeraldLogo from './assets/emerald-bay-logo.png';
 import brandLogo from './assets/hgi-logo.jpeg';
 import towerImage from './assets/emerald-bay-tower.jpg';
 import aerialImage from './assets/emerald-bay-aerial.jpg';
@@ -89,7 +88,7 @@ export default function EmeraldBayPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Emerald Bay Residences | HGI Properties';
+    document.title = 'Emerald Bay | Smart Luxury Living - Nairobi Residential';
 
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     const createdDescription = !description;
@@ -99,9 +98,16 @@ export default function EmeraldBayPage() {
       document.head.appendChild(description);
     }
     const previousDescription = description.content;
-    description.content = 'Discover Emerald Bay, a 346-unit high-rise residential community in Nairobi with curved green balconies, family amenities and thoughtfully planned homes.';
+    description.content = 'Discover Emerald Bay, a 346-unit high-rise residential community in Nairobi with curved green balconies, thoughtfully planned residences and resort-style amenities.';
+
+    const updateNavigation = () => {
+      document.getElementById('emerald-navbar')?.classList.toggle('nav-blur', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    updateNavigation();
 
     return () => {
+      window.removeEventListener('scroll', updateNavigation);
       document.title = previousTitle;
       if (createdDescription) description?.remove();
       else if (description) description.content = previousDescription;
@@ -126,54 +132,41 @@ export default function EmeraldBayPage() {
 
   return (
     <main className="site-shell detail-page emerald-page" id="top">
-      <header className="topbar">
+      <header id="emerald-navbar" className="topbar">
         <div className="nav-inner">
-          <a className="brand" href="/" aria-label="HGI Properties home" onClick={closeMenu}>
-            <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
+          <a className="emerald-brand" href="#top" aria-label="Emerald Bay home" onClick={closeMenu}>
+            <span className="emerald-brand-mark">EB</span>
+            <span className="emerald-brand-copy"><strong>Emerald Bay</strong><small>SMART LIVING · NAIROBI</small></span>
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="emerald-navigation" onClick={() => setMenuOpen(!menuOpen)}>
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <nav id="emerald-navigation" className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
-            <a href="/">Home</a><a href="/#about">About Us</a><a className="active" href="/#developments" aria-current="page">Our Developments</a><a href="/#locations">Locations</a><a href="/#why-hgi">Why HGI</a><a href="/#contact">Contact</a>
-            <a className="nav-cta" href="#emerald-enquiry" onClick={closeMenu}>Enquire now <ArrowRight size={12} /></a>
+          <nav id="emerald-navigation" className={'nav-links' + (menuOpen ? ' open' : '')} aria-label="Emerald Bay navigation">
+            <a href="#emerald-project" onClick={closeMenu}>Project</a>
+            <a href="#emerald-philosophy" onClick={closeMenu}>Philosophy</a>
+            <a href="#emerald-masterplan" onClick={closeMenu}>Master plan</a>
+            <a href="#emerald-residences" onClick={closeMenu}>Residences</a>
+            <a href="#emerald-amenities" onClick={closeMenu}>Amenities</a>
+            <a href="#emerald-gallery" onClick={closeMenu}>Gallery</a>
+            <a href="#emerald-enquiry" onClick={closeMenu}>Contact</a>
+            <a className="nav-cta" href="#emerald-enquiry" onClick={closeMenu}>Book viewing <ArrowRight size={12} /></a>
           </nav>
         </div>
       </header>
 
-      <nav className="detail-breadcrumb container" aria-label="Breadcrumb">
-        <a href="/">Home</a><ChevronRight size={11} /><a href="/#developments">Our Developments</a><ChevronRight size={11} /><span aria-current="page">Emerald Bay</span>
-      </nav>
-
-      <section className="emerald-hero" style={{ backgroundImage: `url(${towerImage})` }}>
-        <div className="emerald-hero-shade" />
+      <section className="emerald-hero" style={{ backgroundImage: "url(" + towerImage + ")" }}>
+        <div className="emerald-hero-shade" aria-hidden="true" />
         <div className="container emerald-hero-content">
           <p className="detail-eyebrow">Emerald Bay residential project · Kenya</p>
-          <h1>Emerald Bay</h1>
+          <h1>Emerald<br /><span>Bay</span></h1>
           <p className="emerald-hero-tagline">Curved balconies. Vertical green.</p>
           <p className="detail-lede">A sophisticated high-rise residential community designed for Nairobi’s modern families, with distinctive green terraces and resort-style shared spaces.</p>
           <div className="detail-hero-actions">
             <a className="button-gold" href="#emerald-residences">Explore residences <ArrowRight size={13} /></a>
-            <a className="button-outline" href="#emerald-enquiry">Book a viewing <ArrowUpRight size={13} /></a>
+            <a className="button-outline" href="#emerald-project">Discover project <ArrowUpRight size={13} /></a>
           </div>
         </div>
-      </section>
-
-      <section className="gallery-section emerald-gallery" aria-label="Emerald Bay photo gallery">
-        <div className="container gallery-row">
-          <button className="gallery-arrow" type="button" onClick={() => scrollGallery(-1)} aria-label="Show previous photos"><ChevronLeft size={18} /></button>
-          <div className="gallery-track" ref={galleryRef} tabIndex={0} aria-label="Gallery photos; scroll horizontally">
-            {gallery.map((photo, index) => (
-              <button className="gallery-image" key={photo.alt} type="button" aria-label={`Photo ${index + 1}: ${photo.alt}`} onClick={() => {
-                const node = galleryRef.current?.children[index] as HTMLElement | undefined;
-                node?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-              }}>
-                <img src={photo.image} alt={photo.alt} loading={index ? 'lazy' : 'eager'} />
-              </button>
-            ))}
-          </div>
-          <button className="gallery-arrow" type="button" onClick={() => scrollGallery(1)} aria-label="Show next photos"><ChevronRight size={18} /></button>
-        </div>
+        <a className="emerald-scroll-indicator" href="#emerald-project"><span>Scroll to discover</span><ChevronDown size={16} /></a>
       </section>
 
       <section className="emerald-overview" id="emerald-project">
@@ -192,7 +185,7 @@ export default function EmeraldBayPage() {
             </div>
           </div>
 
-          <div className="emerald-detail-grid">
+          <div className="emerald-detail-grid" id="emerald-philosophy">
             <div className="emerald-features">
               <p className="section-label">Design philosophy</p>
               <h2>Made for modern city life.</h2>
@@ -259,6 +252,10 @@ export default function EmeraldBayPage() {
             <div><p className="section-label">Community amenities</p><h2>Resort-style shared living.</h2></div>
             <p>Shared facilities for relaxation, play and everyday convenience.</p>
           </div>
+          <div className="emerald-amenity-showcase">
+            <figure><img src={poolImage} alt="Emerald Bay swimming pool and sun terrace" loading="lazy" /><figcaption><strong>Resort-style swimming pool</strong><span>A landscaped terrace for relaxed afternoons.</span></figcaption></figure>
+            <figure><img src={playAreaImage} alt="Emerald Bay shaded children’s play area" loading="lazy" /><figcaption><strong>Shaded children’s play zone</strong><span>A sheltered podium-level space for play.</span></figcaption></figure>
+          </div>
           <div className="emerald-amenity-grid">
             {amenities.map(({ title, detail, icon: Icon }) => (
               <article className="emerald-amenity-card" key={title}>
@@ -267,10 +264,28 @@ export default function EmeraldBayPage() {
               </article>
             ))}
           </div>
-          <div className="emerald-gallery-grid">
-            <figure><img src={poolImage} alt="Emerald Bay swimming pool and sun terrace" loading="lazy" /><figcaption>Pool & sun terrace</figcaption></figure>
-            <figure><img src={playAreaImage} alt="Emerald Bay shaded children’s play area" loading="lazy" /><figcaption>Space for play</figcaption></figure>
-            <figure><img src={gymImage} alt="Emerald Bay fitness and wellness room" loading="lazy" /><figcaption>Fitness & wellbeing</figcaption></figure>
+        </div>
+      </section>
+
+      <section className="emerald-gallery-section" id="emerald-gallery" aria-labelledby="emerald-gallery-heading">
+        <div className="container">
+          <div className="emerald-gallery-heading">
+            <div><p className="section-label">06 / Project gallery</p><h2 id="emerald-gallery-heading">A closer look at Emerald Bay.</h2></div>
+            <div className="emerald-gallery-controls">
+              <button className="gallery-arrow" type="button" onClick={() => scrollGallery(-1)} aria-label="Show previous photos"><ChevronLeft size={18} /></button>
+              <button className="gallery-arrow" type="button" onClick={() => scrollGallery(1)} aria-label="Show next photos"><ChevronRight size={18} /></button>
+            </div>
+          </div>
+          <div className="emerald-gallery-track" ref={galleryRef} tabIndex={0} aria-label="Emerald Bay photos; scroll horizontally">
+            {gallery.map((photo, index) => (
+              <button className="emerald-gallery-photo" key={photo.alt} type="button" aria-label={'Photo ' + (index + 1) + ': ' + photo.alt} onClick={() => {
+                const node = galleryRef.current?.children[index] as HTMLElement | undefined;
+                node?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+              }}>
+                <img src={photo.image} alt={photo.alt} loading={index ? 'lazy' : 'eager'} />
+                <span>{photo.alt}</span>
+              </button>
+            ))}
           </div>
         </div>
       </section>
@@ -278,12 +293,11 @@ export default function EmeraldBayPage() {
       <section className="emerald-contact" id="emerald-enquiry" style={{ backgroundImage: `url(${lobbyImage})` }}>
         <div className="container emerald-contact-grid">
           <div className="emerald-contact-copy">
-            <img className="emerald-project-logo" src={emeraldLogo} alt="Emerald Bay" />
             <p className="section-label">Private viewing</p>
             <h2>Schedule a private viewing.</h2>
             <p>Request the project brochure, residence details and a one-to-one viewing with the Emerald Bay sales team.</p>
-            <a href="mailto:info@hgiproperties.com"><span className="emerald-icon"><Mail size={17} /></span>info@hgiproperties.com</a>
-            <a href="tel:+18009876543"><span className="emerald-icon"><PhoneCall size={17} /></span>1 800 987 6543</a>
+            <a href="mailto:info@hgiproperties.co.ke"><span className="emerald-icon"><Mail size={17} /></span>info@hgiproperties.co.ke</a>
+            <a href="tel:+254140333666"><span className="emerald-icon"><PhoneCall size={17} /></span>+254 140 333 666</a>
             <a href="https://www.google.com/maps/search/?api=1&query=Nairobi%2C+Kenya" target="_blank" rel="noreferrer"><span className="emerald-icon"><MapPin size={17} /></span>Nairobi, Kenya <ArrowUpRight size={12} /></a>
           </div>
           <form className="emerald-form" onSubmit={submitEnquiry}>
@@ -314,7 +328,7 @@ export default function EmeraldBayPage() {
           <a className="brand" href="/" aria-label="HGI Properties home">
             <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
           </a>
-          <div className="emerald-footer-links"><a href="#emerald-project">Overview</a><a href="#emerald-residences">Residences</a><a href="#emerald-amenities">Amenities</a><a href="#emerald-enquiry">Contact</a></div>
+          <div className="emerald-footer-links"><a href="#emerald-project">Project</a><a href="#emerald-philosophy">Philosophy</a><a href="#emerald-masterplan">Master plan</a><a href="#emerald-residences">Residences</a><a href="#emerald-amenities">Amenities</a><a href="#emerald-gallery">Gallery</a><a href="#emerald-enquiry">Contact</a></div>
           <span>© 2026 HGI Properties. All rights reserved.</span>
         </div>
       </footer>
