@@ -1,0 +1,8 @@
+<svg width="640" height="150" viewBox="0 0 640 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="15" width="120" height="120" rx="16" fill="#E64A3C"/>
+  <path d="M25 35H59.8C74.6 35 82.4 43.3 82.4 56.1V57.3C82.4 73.6 71.6 83.6 57.4 83.6H44V110H25V35ZM44 69.8H56.9C62.5 69.8 66.3 66.4 66.3 61.3V52.1C66.3 47.1 63 44.1 57.4 44.1H44V69.8Z" fill="white"/>
+  <path d="M94 110V35H113L113 110H94Z" fill="white"/>
+  <text x="60" y="96" text-anchor="middle" fill="white" font-size="28" font-family="Georgia, 'Times New Roman', serif" font-weight="700" letter-spacing="-1">HGI</text>
+  <text x="150" y="70" fill="#0F2834" font-size="34" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="0.5">HGI PROPERTIES LTD</text>
+  <text x="150" y="107" fill="#6B7B7E" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="600" letter-spacing="1.8">REAL ESTATE / INVESTMENT</text>
+</svg>

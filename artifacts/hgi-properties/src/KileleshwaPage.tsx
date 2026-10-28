@@ -10,6 +10,7 @@ import lavingtonImage from './assets/property-lavington.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import heroImage from './assets/hero-nairobi.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
+import brandLogo from './assets/hgi-logo.svg';
 
 const gallery = [
   { image: kileleshwaImage, alt: 'Contemporary exterior of HGI Kileleshwa Apartments' },
@@ -213,8 +214,7 @@ export default function KileleshwaPage() {
       <header className="topbar">
         <div className="nav-inner">
           <a className="brand" href="/" aria-label="HGI Properties home">
-            <span className="brand-mark">HGI</span>
-            <span className="brand-caption">Exceptional Developments.<br />Prime Nairobi Locations.</span>
+            <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="detail-navigation" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -385,16 +385,16 @@ export default function KileleshwaPage() {
             {message && <p className="form-message" role="status" aria-live="polite">{message}</p>}
           </form>
           <div className="enquiry-or"><span /> Or <span /></div>
-          <a className="property-whatsapp" href="https://wa.me/254700000000" target="_blank" rel="noreferrer"><span aria-hidden="true">W</span> Chat with us on WhatsApp</a>
+          <a className="property-whatsapp" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><span aria-hidden="true">W</span> Chat with us on WhatsApp</a>
         </div>
       </section>
 
       <footer className="footer">
         <div className="container">
           <div className="footer-main">
-            <div><a className="brand" href="/"><span className="brand-mark">HGI</span><span className="brand-caption">Exceptional Developments.<br />Prime Nairobi Locations.</span></a><p className="footer-blurb">Creating exceptional spaces and lasting value across Nairobi.</p></div>
+            <div><a className="brand" href="/"><img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" /></a><p className="footer-blurb">Creating exceptional spaces and lasting value across Nairobi.</p></div>
             <div><h3>Quick Links</h3><div className="footer-links"><a href="/">Home</a><a href="/#about">About Us</a><a href="/#developments">Our Developments</a><a href="/#locations">Locations</a><a href="/#why-hgi">Why HGI</a><a href="/#contact">Contact</a></div></div>
-            <div className="footer-contact"><h3>Contact Us</h3><p>+254 700 000 000</p><p>info@hgiproperties.co.ke</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
+            <div className="footer-contact"><h3>Contact Us</h3><p>1 800 987 6543</p><p>info@hgiproperties.com</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
             <div><h3>Follow Us</h3><div className="social-links"><a href="https://www.instagram.com/" aria-label="Instagram">in</a><a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a><a href="https://www.facebook.com/" aria-label="Facebook">f</a></div></div>
           </div>
           <div className="footer-bottom"><span>© 2026 HGI Properties. All Rights Reserved.</span><div className="footer-legal"><a href="/#contact">Privacy Policy</a><a href="/#contact">Terms &amp; Conditions</a></div></div>

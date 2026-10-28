@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import {
-  ArrowRight, Building2, Check, ChevronRight, Clock3, Compass, House,
+  ArrowRight, ArrowUpRight, Building2, Check, ChevronRight, Clock3, Compass, House,
   Instagram, Linkedin, MapPin, Menu, ShieldCheck, Trees, Users, X,
 } from 'lucide-react';
 import heroImage from './assets/hero-nairobi.jpg';
@@ -9,6 +9,7 @@ import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
+import brandLogo from './assets/hgi-logo.svg';
 import KileleshwaPage from './KileleshwaPage';
 import EmeraldBayPage from './EmeraldBayPage';
 
@@ -76,8 +77,7 @@ function HomePage() {
       <header className="topbar">
         <div className="nav-inner">
           <a className="brand" href="#home" aria-label="HGI Properties home" onClick={closeMenu}>
-            <span className="brand-mark">HGI</span>
-            <span className="brand-caption">Exceptional Developments.<br />Prime Nairobi Locations.</span>
+            <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)} data-testid="button-mobile-menu">
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -95,8 +95,8 @@ function HomePage() {
           <h1>Exceptional Developments.<br />Prime Nairobi Locations.</h1>
           <p className="hero-copy">Discover thoughtfully designed residential and commercial spaces in some of Nairobi’s most sought-after neighbourhoods.</p>
           <div className="hero-actions">
-            <a className="button-gold" href="#developments">Explore our developments <ArrowRight size={13} /></a>
-            <a className="button-outline" href="#contact">Get in touch</a>
+            <a className="button-gold" href="#developments">Explore residences <ArrowRight size={13} /></a>
+            <a className="button-outline" href="#contact">Book a viewing <ArrowUpRight size={13} /></a>
           </div>
         </div>
       </section>
@@ -245,7 +245,7 @@ function HomePage() {
         <aside className="contact-aside">
           <h3>Prefer WhatsApp?</h3>
           <p>Chat with our team directly on WhatsApp for a faster response.</p>
-          <a className="whatsapp-link" href="https://wa.me/254700000000" target="_blank" rel="noreferrer"><span aria-hidden="true">W</span> Chat with us on WhatsApp</a>
+          <a className="whatsapp-link" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><span aria-hidden="true">W</span> Chat with us on WhatsApp</a>
         </aside>
       </section>
 
@@ -254,13 +254,12 @@ function HomePage() {
           <div className="footer-main">
             <div>
               <a className="brand" href="#home">
-                <span className="brand-mark">HGI</span>
-                <span className="brand-caption">Exceptional Developments.<br />Prime Nairobi Locations.</span>
+                <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
               </a>
               <p className="footer-blurb">Creating exceptional spaces and lasting value across Nairobi.</p>
             </div>
             <div><h3>Quick Links</h3><div className="footer-links">{navItems.slice(1).map(([label, href]) => <a href={href} key={href}>{label}</a>)}<a href="#developments">Our Developments</a></div></div>
-            <div className="footer-contact"><h3>Contact Us</h3><p><span aria-hidden="true">P</span> +254 700 000 000</p><p><span aria-hidden="true">@</span> info@hgiproperties.co.ke</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
+            <div className="footer-contact"><h3>Contact Us</h3><p><span aria-hidden="true">P</span> 1 800 987 6543</p><p><span aria-hidden="true">@</span> info@hgiproperties.com</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
             <div><h3>Follow Us</h3><div className="social-links"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={13} /></a><a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={13} /></a><a href="https://www.facebook.com/" aria-label="Facebook"><span aria-hidden="true" style={{ fontWeight: 700, fontSize: 12 }}>f</span></a></div></div>
           </div>
           <div className="footer-bottom"><span>© 2026 HGI Properties. All Rights Reserved.</span><div className="footer-legal"><a href="#contact">Privacy Policy</a><a href="#contact">Terms &amp; Conditions</a></div></div>

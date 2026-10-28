@@ -10,6 +10,7 @@ import lavingtonImage from './assets/property-lavington.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import emeraldLogo from './assets/emerald-bay-logo.png';
+import brandLogo from './assets/hgi-logo.svg';
 import towerImage from './assets/emerald-bay-tower.jpg';
 import aerialImage from './assets/emerald-bay-aerial.jpg';
 import lobbyImage from './assets/emerald-bay-lobby.jpg';
@@ -128,8 +129,7 @@ export default function EmeraldBayPage() {
       <header className="topbar">
         <div className="nav-inner">
           <a className="brand" href="/" aria-label="HGI Properties home" onClick={closeMenu}>
-            <span className="brand-mark">HGI</span>
-            <span className="brand-caption">Exceptional Developments.<br />Prime Nairobi Locations.</span>
+            <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
           </a>
           <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="emerald-navigation" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -282,8 +282,8 @@ export default function EmeraldBayPage() {
             <p className="section-label">Private viewing</p>
             <h2>Schedule a private viewing.</h2>
             <p>Request the project brochure, residence details and a one-to-one viewing with the Emerald Bay sales team.</p>
-            <a href="mailto:info@emeraldbay-nairobi.com"><span className="emerald-icon"><Mail size={17} /></span>info@emeraldbay-nairobi.com</a>
-            <a href="tel:+254700111222"><span className="emerald-icon"><PhoneCall size={17} /></span>+254 700 111 222</a>
+            <a href="mailto:info@hgiproperties.com"><span className="emerald-icon"><Mail size={17} /></span>info@hgiproperties.com</a>
+            <a href="tel:+18009876543"><span className="emerald-icon"><PhoneCall size={17} /></span>1 800 987 6543</a>
             <a href="https://www.google.com/maps/search/?api=1&query=Nairobi%2C+Kenya" target="_blank" rel="noreferrer"><span className="emerald-icon"><MapPin size={17} /></span>Nairobi, Kenya <ArrowUpRight size={12} /></a>
           </div>
           <form className="emerald-form" onSubmit={submitEnquiry}>
@@ -312,8 +312,7 @@ export default function EmeraldBayPage() {
       <footer className="emerald-footer">
         <div className="container emerald-footer-inner">
           <a className="brand" href="/" aria-label="HGI Properties home">
-            <span className="brand-mark">HGI</span>
-            <span className="brand-caption">Exceptional Developments.<br />Prime Nairobi Locations.</span>
+            <img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" />
           </a>
           <div className="emerald-footer-links"><a href="#emerald-project">Overview</a><a href="#emerald-residences">Residences</a><a href="#emerald-amenities">Amenities</a><a href="#emerald-enquiry">Contact</a></div>
           <span>© 2026 HGI Properties. All rights reserved.</span>
