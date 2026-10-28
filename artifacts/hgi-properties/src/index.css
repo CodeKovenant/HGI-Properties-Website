@@ -1117,3 +1117,18 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 }
 .hgi-home-redesign .footer-contact a:hover,
 .hgi-home-redesign .footer-contact a:focus-visible { color: #e1c681; }
+
+/* Homepage image treatment: brighter listing photos with softly blurred full-width backdrops */
+.hgi-home-redesign .development-photo img,
+.hgi-home-redesign .location-image,
+.hgi-home-redesign .feature-photo img {
+  filter: brightness(1.12) saturate(1.04);
+}
+.hgi-home-redesign .hero::before {
+  -webkit-backdrop-filter: brightness(1.14) blur(4px);
+  backdrop-filter: brightness(1.14) blur(4px);
+}
+.hgi-home-redesign .home-contact-image {
+  filter: brightness(1.14) blur(4px);
+  transform: scale(1.025);
+}
