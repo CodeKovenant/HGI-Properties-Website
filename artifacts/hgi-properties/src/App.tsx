@@ -2,11 +2,10 @@ import { useState } from 'react';
 import {
   ArrowRight, Building2, Compass, House, Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X,
 } from 'lucide-react';
-import heroImage from './assets/hero-nairobi.jpg';
+import emeraldBayImage from './assets/emerald-bay-tower.webp';
 import lavingtonImage from './assets/property-lavington.jpg';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
-import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import brandLogo from './assets/hgi-logo.jpeg';
 import KileleshwaPage from './KileleshwaPage';
@@ -14,10 +13,15 @@ import EmeraldBayPage from './EmeraldBayPage';
 
 const navItems = [
   ['Home', '#home'], ['About', '#featured'], ['Developments', '#developments'],
-  ['Locations', '#locations'], ['Contact', '#contact'],
+  ['Emerald Bay', '/developments/emerald-bay'], ['Locations', '#locations'], ['Contact', '#contact'],
 ];
 
 const developments = [
+  {
+    title: 'Emerald Bay Residences', area: 'Nairobi, Kenya', image: emeraldBayImage,
+    description: 'A high-rise residential community with curved green balconies and resort-style shared spaces.',
+    features: ['346 Homes', 'G+17 Floors', 'Nairobi'], href: '/developments/emerald-bay',
+  },
   {
     title: 'Lavington Residences', area: 'Lavington, Nairobi', image: lavingtonImage,
     description: 'Contemporary residences designed for refined urban living.',
@@ -32,11 +36,6 @@ const developments = [
     title: 'Kilimani Residences', area: 'Kilimani, Nairobi', image: kilimaniImage,
     description: 'A vibrant development offering residential and commercial spaces.',
     features: ['Residential', 'Completed', 'Kilimani'], href: '#contact',
-  },
-  {
-    title: 'EMERALD BAY RESIDENCES', area: 'Nairobi, Kenya', image: heroImage,
-    description: 'A high-rise residential community with curved green balconies and resort-style shared spaces.',
-    features: ['346 Homes', 'G+17 Floors', 'Nairobi'], href: '/developments/emerald-bay',
   },
 ];
 
@@ -82,8 +81,8 @@ function HomePage() {
           <h1>Exceptional<br />Developments.<br /><span>Prime Nairobi<br />Locations.</span></h1>
           <p className="hero-copy">Thoughtfully designed spaces in Nairobi’s sought-after neighbourhoods.</p>
           <div className="hero-actions">
-            <a className="button-gold" href="#developments">Explore developments <ArrowRight size={13} /></a>
-            <a className="button-outline" href="#contact">Contact us</a>
+            <a className="button-gold" href="/developments/emerald-bay">Discover Emerald Bay <ArrowRight size={13} /></a>
+            <a className="button-outline" href="#developments">All developments</a>
           </div>
         </div>
       </section>
@@ -93,7 +92,7 @@ function HomePage() {
           <div className="section-head home-section-head">
             <div>
               <p className="section-label">Our Developments</p>
-              <h2>Completed Developments</h2>
+              <h2>Our Developments</h2>
             </div>
             <a className="text-link" href="#contact">View all developments <ArrowRight size={13} /></a>
           </div>
@@ -148,21 +147,21 @@ function HomePage() {
       </section>
 
       <section className="feature" id="featured" aria-labelledby="featured-heading">
-        <div className="feature-photo"><img src={interiorImage} alt="Contemporary apartment living room with city views" loading="lazy" /></div>
+        <div className="feature-photo"><img src={emeraldBayImage} alt="Emerald Bay residential tower and landscaped grounds" loading="lazy" /></div>
         <div className="feature-copy">
-          <p className="section-label">Featured Development</p>
-          <h2 id="featured-heading">Designed for Exceptional Living</h2>
+          <p className="section-label">Featured Development · Nairobi</p>
+          <h2 id="featured-heading">Emerald Bay Residences</h2>
           <div className="feature-points">
             <div className="feature-point"><MapPin size={20} /><span>Prime<br />Locations</span></div>
             <div className="feature-point"><ShieldCheck size={20} /><span>Quality<br />Finishes</span></div>
             <div className="feature-point"><Building2 size={20} /><span>Modern<br />Design</span></div>
           </div>
-          <a className="button-gold" href="/developments/emerald-bay">View development <ArrowRight size={13} /></a>
+          <a className="button-gold" href="/developments/emerald-bay">Explore Emerald Bay <ArrowRight size={13} /></a>
         </div>
       </section>
 
       <section className="home-contact" id="contact">
-        <img className="home-contact-image" src={heroImage} alt="Warmly lit HGI residential entrance" loading="lazy" />
+        <img className="home-contact-image" src={emeraldBayImage} alt="Emerald Bay residential tower in its landscaped setting" loading="lazy" />
         <div className="home-contact-shade" aria-hidden="true" />
         <div className="container home-contact-inner">
           <div className="home-contact-copy">
