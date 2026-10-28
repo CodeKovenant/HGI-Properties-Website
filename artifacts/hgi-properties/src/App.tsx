@@ -215,21 +215,6 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="homepage-cta" aria-label="Book a viewing">
-        <div className="container homepage-cta-panel">
-          <div className="homepage-cta-copy">
-            <p className="section-label">Private viewing</p>
-            <h2>Schedule a private viewing.</h2>
-            <p>Speak with our team to receive project details, floor plans and a tailored shortlist of the right residence for you.</p>
-          </div>
-
-          <div className="homepage-cta-actions">
-            <a className="button-gold" href="#developments">Explore residences <ArrowRight size={13} /></a>
-            <a className="button-metal" href="#contact">Book a viewing <ArrowUpRight size={13} /></a>
-          </div>
-        </div>
-      </section>
-
       <section className="contact" id="contact">
         <div className="contact-photo"><img src={heroImage} alt="Warmly lit HGI residential entrance" loading="lazy" /></div>
         <div className="contact-form-wrap">
