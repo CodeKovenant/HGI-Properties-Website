@@ -9,7 +9,7 @@ import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
-import brandLogo from './assets/hgi-logo.svg';
+import brandLogo from './assets/hgi-logo.jpeg';
 import KileleshwaPage from './KileleshwaPage';
 import EmeraldBayPage from './EmeraldBayPage';
 

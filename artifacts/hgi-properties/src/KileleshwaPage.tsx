@@ -10,7 +10,7 @@ import lavingtonImage from './assets/property-lavington.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import heroImage from './assets/hero-nairobi.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
-import brandLogo from './assets/hgi-logo.svg';
+import brandLogo from './assets/hgi-logo.jpeg';
 
 const gallery = [
   { image: kileleshwaImage, alt: 'Contemporary exterior of HGI Kileleshwa Apartments' },

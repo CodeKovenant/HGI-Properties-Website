@@ -10,7 +10,7 @@ import lavingtonImage from './assets/property-lavington.jpg';
 import interiorImage from './assets/feature-interior.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import emeraldLogo from './assets/emerald-bay-logo.png';
-import brandLogo from './assets/hgi-logo.svg';
+import brandLogo from './assets/hgi-logo.jpeg';
 import towerImage from './assets/emerald-bay-tower.jpg';
 import aerialImage from './assets/emerald-bay-aerial.jpg';
 import lobbyImage from './assets/emerald-bay-lobby.jpg';
