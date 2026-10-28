@@ -1132,3 +1132,12 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   filter: brightness(1.14) blur(4px);
   transform: scale(1.025);
 }
+
+/* Navigation spacing polish: give each horizontal link more room */
+.hgi-home-redesign .nav-links { column-gap: clamp(20px, 2.2vw, 32px); }
+@media (max-width: 900px) {
+  .hgi-home-redesign .nav-links { column-gap: 18px; }
+}
+@media (max-width: 640px) {
+  .hgi-home-redesign .nav-links { column-gap: clamp(9px, 2vw, 13px); }
+}
