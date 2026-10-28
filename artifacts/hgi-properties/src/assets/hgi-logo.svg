@@ -1,12 +1,6 @@
-<svg width="720" height="180" viewBox="0 0 720 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="0" y="20" width="150" height="150" rx="20" fill="#E13F35"/>
-  <path d="M32 55H73.4C89.6 55 99.2 64.5 99.2 79.1V80.7C99.2 96.9 89.4 106.9 72.9 106.9H52.8V133H32V55ZM52.8 88.7H71.1C78.2 88.7 82.8 85.1 82.8 79.8V76C82.8 70.8 78.3 67.2 71.1 67.2H52.8V88.7Z" fill="white"/>
-  <path d="M108 133V55H128.5V133H108Z" fill="white"/>
-  <g>
-    <text x="75" y="106" text-anchor="middle" fill="white" font-size="38" font-family="Georgia, 'Times New Roman', serif" font-weight="700" letter-spacing="-1.5">HGI</text>
-  </g>
-  <g>
-    <text x="190" y="82" fill="#0E2B36" font-size="34" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="0.5">HGI PROPERTIES LTD</text>
-    <text x="190" y="118" fill="#69747A" font-size="20" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="2.4">REAL ESTATE / INVESTMENT</text>
-  </g>
+<svg width="560" height="120" viewBox="0 0 560 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="106" height="106" rx="14" fill="#E13F35"/>
+  <text x="53" y="66" text-anchor="middle" fill="white" font-size="44" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="-1.5">HGI</text>
+  <text x="138" y="46" fill="#0E2B36" font-size="27" font-family="Arial, Helvetica, sans-serif" font-weight="700">HGI PROPERTIES LTD</text>
+  <text x="138" y="76" fill="#6A767A" font-size="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" letter-spacing="0.8">Real Estate / Investment</text>
 </svg>
