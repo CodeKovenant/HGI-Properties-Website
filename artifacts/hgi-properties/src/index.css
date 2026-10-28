@@ -1101,3 +1101,19 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .footer-blurb, .hgi-home-redesign .footer-links a, .hgi-home-redesign .footer-contact p { font-size: 10px; }
   .hgi-home-redesign .footer-bottom { flex-direction: row; flex-wrap: wrap; gap: 8px; }
 }
+
+/* Screenshot polish: active navigation and usable footer contacts */
+.hgi-home-redesign .nav-links a[aria-current="page"] {
+  color: #e1c681;
+  text-decoration: underline;
+  text-decoration-color: #c9a95e;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.hgi-home-redesign .footer-contact a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.hgi-home-redesign .footer-contact a:hover,
+.hgi-home-redesign .footer-contact a:focus-visible { color: #e1c681; }
