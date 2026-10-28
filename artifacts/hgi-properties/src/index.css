@@ -902,7 +902,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .nav-links .nav-cta:hover { background: #d4b66f; }
 .hgi-home-redesign .menu-toggle { display: none; }
 .hgi-home-redesign .hero { height: clamp(430px, 43vw, 590px); min-height: 410px; background-position: center 52%; }
-.hgi-home-redesign .hero::before { background: linear-gradient(90deg, rgba(6,19,26,.88) 0%, rgba(8,22,28,.62) 43%, rgba(8,22,28,.08) 100%), linear-gradient(0deg, rgba(6,19,26,.38), transparent 48%); }
+.hgi-home-redesign .hero::before { background: linear-gradient(90deg, rgba(6,19,26,.88) 0%, rgba(8,22,28,.70) 34%, rgba(8,22,28,.18) 57%, transparent 74%); }
 .hgi-home-redesign .hero-content { width: min(1220px, calc(100% - 64px)); padding: 30px 0; }
 .hgi-home-redesign .hero h1 { max-width: 570px; margin: 0 0 17px; color: #fff; font: 500 clamp(43px, 5vw, 66px)/1.01 var(--app-font-serif); letter-spacing: -.035em; }
 .hgi-home-redesign .hero h1 span { color: #d9bb75; }
@@ -1005,7 +1005,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .nav-links .nav-cta svg { width: 10px; }
   .hgi-home-redesign .container { width: calc(100% - 28px); }
   .hgi-home-redesign .hero { height: clamp(300px,62vw,390px); min-height: 300px; background-position: 58% center; }
-  .hgi-home-redesign .hero::before { background: linear-gradient(90deg,rgba(5,19,26,.9),rgba(5,19,26,.66) 54%,rgba(5,19,26,.1)),linear-gradient(0deg,rgba(5,19,26,.32),transparent 55%); }
+  .hgi-home-redesign .hero::before { background: linear-gradient(90deg,rgba(5,19,26,.9) 0%,rgba(5,19,26,.72) 38%,rgba(5,19,26,.28) 65%,transparent 86%); }
   .hgi-home-redesign .hero-content { width: calc(100% - 36px); padding: 20px 0; }
   .hgi-home-redesign .hero h1 { max-width: 350px; margin-bottom: 11px; font-size: clamp(31px,6.8vw,43px); line-height: 1.02; }
   .hgi-home-redesign .hero-copy { max-width: 340px; font-size: 13px; line-height: 1.45; }
@@ -1124,12 +1124,8 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .feature-photo img {
   filter: brightness(1.12) saturate(1.04);
 }
-.hgi-home-redesign .hero::before {
-  z-index: 0;
-  -webkit-backdrop-filter: brightness(1.14);
-  backdrop-filter: brightness(1.14);
-}
-/* Removed the hero blur overlay to keep the full background image sharp. */
+.hgi-home-redesign .hero::before { z-index: 0; }
+
 .hgi-home-redesign .hero-content { position: relative; z-index: 1; }
 .hgi-home-redesign .home-contact-image {
   filter: brightness(1.14);
