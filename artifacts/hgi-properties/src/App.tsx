@@ -71,7 +71,7 @@ function HomePage() {
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           <nav id="main-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-            {navItems.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+            {navItems.map(([label, href]) => <a key={href} href={href} onClick={closeMenu} aria-current={href === '#home' ? 'page' : undefined}>{label}</a>)}
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Enquire now <ArrowRight size={12} /></a>
           </nav>
         </div>
@@ -170,8 +170,8 @@ function HomePage() {
             <h2>Find Your Next<br />Opportunity</h2>
             <p>Speak to our team about our developments.</p>
             <div className="home-contact-actions">
-              <a className="button-gold" href="mailto:info@hgiproperties.com?subject=Property%20enquiry">Enquire now <ArrowRight size={13} /></a>
-              <a className="whatsapp-link" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><MessageCircle size={15} aria-hidden="true" /> Chat on WhatsApp</a>
+              <a className="button-gold" href="mailto:info@hgiproperties.co.ke?subject=Property%20enquiry">Enquire now <ArrowRight size={13} /></a>
+              <a className="whatsapp-link" href="https://wa.me/254140333666" target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> Chat on WhatsApp</a>
             </div>
           </div>
         </div>
@@ -187,7 +187,7 @@ function HomePage() {
               <p className="footer-blurb">Exceptional Developments.<br />Prime Nairobi Locations.</p>
             </div>
             <div><h3>Quick Links</h3><div className="footer-links">{navItems.slice(1).map(([label, href]) => <a href={href} key={href}>{label}</a>)}</div></div>
-            <div className="footer-contact"><h3>Contact Us</h3><p><Phone size={13} /> 1 800 987 6543</p><p><Mail size={13} /> info@hgiproperties.com</p><p><MapPin size={13} /> Nairobi, Kenya</p></div>
+            <div className="footer-contact"><h3>Contact Us</h3><p><Phone size={13} /><a href="tel:+254140333666">+254 140 333 666</a></p><p><Mail size={13} /><a href="mailto:info@hgiproperties.co.ke">info@hgiproperties.co.ke</a></p><p><MapPin size={13} /> Nairobi, Kenya</p></div>
             <div><h3>Follow Us</h3><div className="social-links"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={15} /></a><a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={15} /></a><a href="https://www.facebook.com/" aria-label="Facebook"><span aria-hidden="true" style={{ fontWeight: 700, fontSize: 14 }}>f</span></a></div></div>
           </div>
           <div className="footer-bottom"><span>© 2026 HGI Properties. All Rights Reserved.</span><div className="footer-legal"><a href="#contact">Privacy Policy</a><a href="#contact">Terms &amp; Conditions</a></div></div>
