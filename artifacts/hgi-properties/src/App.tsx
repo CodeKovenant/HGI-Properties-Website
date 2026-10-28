@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import {
   ArrowRight, ArrowUpRight, Building2, Check, ChevronRight, Clock3, Compass, House,
-  Instagram, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, Trees, Users, X,
+  Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, ShieldCheck, Trees, Users, X,
 } from 'lucide-react';
 import heroImage from './assets/hero-nairobi.jpg';
 import lavingtonImage from './assets/property-lavington.jpg';
@@ -260,7 +260,7 @@ function HomePage() {
         <aside className="contact-aside">
           <h3>Prefer WhatsApp?</h3>
           <p>Chat with our team directly on WhatsApp for a faster response.</p>
-          <a className="whatsapp-link" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><span aria-hidden="true">W</span> Chat with us on WhatsApp</a>
+          <a className="whatsapp-link" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><MessageCircle size={14} aria-hidden="true" /> Chat with us on WhatsApp</a>
         </aside>
       </section>
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, BedDouble, Building2, Check,
-  ChevronLeft, ChevronRight, Clock3, CookingPot, Droplets, Mail, MapPin,
+  ChevronLeft, ChevronRight, Clock3, CookingPot, Droplets, Mail, MapPin, MessageCircle,
   Menu, PanelsTopLeft, Phone, ShieldCheck, Trees, Truck, Waves, Zap, X,
 } from 'lucide-react';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
@@ -385,7 +385,7 @@ export default function KileleshwaPage() {
             {message && <p className="form-message" role="status" aria-live="polite">{message}</p>}
           </form>
           <div className="enquiry-or"><span /> Or <span /></div>
-          <a className="property-whatsapp" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><span aria-hidden="true">W</span> Chat with us on WhatsApp</a>
+          <a className="property-whatsapp" href="https://wa.me/18009876543" target="_blank" rel="noreferrer"><MessageCircle size={14} aria-hidden="true" /> Chat with us on WhatsApp</a>
         </div>
       </section>
 
