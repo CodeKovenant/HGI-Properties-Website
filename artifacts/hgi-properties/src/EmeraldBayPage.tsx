@@ -4,27 +4,41 @@ import {
   ChevronDown, ChevronLeft, ChevronRight, Droplets, Leaf, Mail, MapPin, Menu,
   PhoneCall, ShieldCheck, Trees, Users, Waves, X, Zap,
 } from 'lucide-react';
-import kileleshwaImage from './assets/property-kileleshwa.jpg';
-import kilimaniImage from './assets/property-kilimani.jpg';
-import lavingtonImage from './assets/property-lavington.jpg';
-import interiorImage from './assets/feature-interior.jpg';
-import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import brandLogo from './assets/hgi-logo.jpeg';
-import towerImage from './assets/emerald-bay-tower.jpg';
-import aerialImage from './assets/emerald-bay-aerial.jpg';
-import lobbyImage from './assets/emerald-bay-lobby.jpg';
-import gymImage from './assets/emerald-bay-gym.jpg';
-import playAreaImage from './assets/emerald-bay-play-area.jpg';
-import poolImage from './assets/emerald-bay-pool.jpg';
+import towerImage from './assets/emerald-bay-tower.webp';
+import gardenImage from './assets/emerald-bay-garden.webp';
+import lobbyImage from './assets/emerald-bay-lobby.webp';
+import gymImage from './assets/emerald-bay-gym.webp';
+import playAreaImage from './assets/emerald-bay-play-area.webp';
+import poolImage from './assets/emerald-bay-pool.webp';
+import entranceImage from './assets/emerald-bay-main-entrance.webp';
+import signatureEntranceImage from './assets/emerald-bay-signature-entrance.webp';
+import podiumLobbyImage from './assets/emerald-bay-podium-lobby.webp';
+import lobbyCourtyardImage from './assets/emerald-bay-lobby-courtyard.webp';
+import lobbyEntryImage from './assets/emerald-bay-lobby-entry.webp';
+import receptionImage from './assets/emerald-bay-reception.webp';
+import serviceDeskImage from './assets/emerald-bay-service-desk.webp';
+import poolTerraceImage from './assets/emerald-bay-pool-terrace.webp';
+import poolTowerImage from './assets/emerald-bay-pool-tower.webp';
+import yogaImage from './assets/emerald-bay-yoga.webp';
 
 const gallery = [
   { image: towerImage, alt: 'Emerald Bay residential tower and landscaped grounds' },
-  { image: interiorImage, alt: 'Bright contemporary apartment living area' },
-  { image: gymImage, alt: 'Emerald Bay fitness and wellness room' },
-  { image: playAreaImage, alt: 'Emerald Bay shaded children’s play area' },
-  { image: lobbyImage, alt: 'Emerald Bay residential lobby entrance' },
-  { image: poolImage, alt: 'Emerald Bay swimming pool' },
-  { image: neighborhoodImage, alt: 'Green residential neighbourhood in Nairobi' },
+  { image: signatureEntranceImage, alt: 'Emerald Bay signature entrance and arrival court' },
+  { image: entranceImage, alt: 'Emerald Bay building entrance' },
+  { image: lobbyImage, alt: 'Bright Emerald Bay residential lobby' },
+  { image: podiumLobbyImage, alt: 'Emerald Bay podium-level lobby and courtyard' },
+  { image: lobbyCourtyardImage, alt: 'Lobby doors opening toward the landscaped courtyard' },
+  { image: lobbyEntryImage, alt: 'Glass entrance to the Emerald Bay lobby' },
+  { image: receptionImage, alt: 'Reception desk in the Emerald Bay lobby' },
+  { image: serviceDeskImage, alt: 'Marble service counter in the lobby' },
+  { image: gymImage, alt: 'Emerald Bay fitness room' },
+  { image: yogaImage, alt: 'Emerald Bay wellness and yoga studio' },
+  { image: playAreaImage, alt: 'Shaded children’s play area' },
+  { image: poolImage, alt: 'Emerald Bay landscaped swimming pool' },
+  { image: poolTerraceImage, alt: 'Pool terrace and lounge seating' },
+  { image: poolTowerImage, alt: 'Pool beside the Emerald Bay residential tower' },
+  { image: gardenImage, alt: 'Landscaped Emerald Bay courtyard garden' },
 ];
 
 const designFeatures = [
@@ -40,7 +54,6 @@ const residences = [
     detail: 'An efficient open-plan home with a private curved balcony, designed for singles and young professionals.',
     size: '33.20–41.45 m²',
     beds: 'Studio',
-    image: interiorImage,
   },
   {
     type: 'One-bedroom residence',
@@ -48,7 +61,6 @@ const residences = [
     detail: 'Defined living and sleeping zones with a generous balcony for natural light and fresh air.',
     size: '57.32–63.76 m²',
     beds: '1 bed · 1 bath',
-    image: lavingtonImage,
   },
   {
     type: 'Two-bedroom family',
@@ -56,7 +68,6 @@ const residences = [
     detail: 'A family-friendly layout with separate bedrooms and an expansive curved balcony.',
     size: '79.44–89.62 m²',
     beds: '2 beds · 2 baths',
-    image: kilimaniImage,
   },
 ];
 
@@ -199,8 +210,8 @@ export default function EmeraldBayPage() {
               </div>
             </div>
             <figure className="emerald-feature-photo">
-              <img src={interiorImage} alt="Warm contemporary apartment interior with balcony access" loading="lazy" />
-              <figcaption>Bright modern living · Nairobi</figcaption>
+              <img src={lobbyImage} alt="Emerald Bay residential lobby with natural light" loading="lazy" />
+              <figcaption>Premium residential arrival spaces</figcaption>
             </figure>
           </div>
         </div>
@@ -217,7 +228,7 @@ export default function EmeraldBayPage() {
             </div>
           </div>
           <figure className="emerald-plan-photo">
-            <img src={aerialImage} alt="Aerial view of Emerald Bay’s residential tower and landscaped grounds" loading="lazy" />
+            <img src={gardenImage} alt="Landscaped Emerald Bay courtyard garden" loading="lazy" />
             <figcaption>Landscaped shared spaces</figcaption>
           </figure>
         </div>
@@ -232,7 +243,6 @@ export default function EmeraldBayPage() {
           <div className="emerald-residence-grid">
             {residences.map((residence) => (
               <article className="emerald-residence-card" key={residence.name}>
-                <img src={residence.image} alt={`${residence.name} interior`} loading="lazy" />
                 <div className="emerald-residence-body">
                   <p className="section-label">{residence.type}</p>
                   <h3>{residence.name}</h3>

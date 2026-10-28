@@ -65,7 +65,7 @@
 .nav-cta, .button-gold { min-height: 36px; padding: 0 17px; border: 0; color: var(--navy); background: var(--gold); text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 9px; font-size: 9px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; transition: background .2s, transform .2s; cursor: pointer; }
 .nav-cta:hover, .button-gold:hover { background: #d4b66f; transform: translateY(-2px); }
 .menu-toggle { background: none; border: 0; color: #fff; display: none; padding: 8px; }
-.hero { height: clamp(390px, 42vw, 550px); min-height: 390px; position: relative; color: white; background: var(--navy) url('./assets/hero-nairobi.jpg') center 49% / cover no-repeat; }
+.hero { height: clamp(390px, 42vw, 550px); min-height: 390px; position: relative; color: white; background: var(--navy) url('./assets/emerald-bay-tower.webp') center 49% / cover no-repeat; }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,19,26,.84) 0%, rgba(8,22,28,.56) 42%, rgba(8,22,28,.05) 100%), linear-gradient(0deg, rgba(6,19,26,.30), transparent 45%); }
 .hero-content { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 4px; }
 .eyebrow { color: var(--gold); font-size: 9px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; }
