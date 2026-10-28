@@ -98,7 +98,7 @@ function HomePage() {
             <a className="text-link" href="#contact">View all developments <ArrowRight size={13} /></a>
           </div>
           <div className="development-grid">
-            {developments.slice(0, 3).map((project) => (
+            {developments.map((project) => (
               <article className="development-card" key={project.title}>
                 <a className="development-photo" href={project.href} aria-label={'View ' + project.title}>
                   <img src={project.image} alt={project.area + ' residential development'} loading="lazy" />
