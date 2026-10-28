@@ -1145,3 +1145,60 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 @media (max-width: 640px) {
   .hgi-home-redesign .nav-links { column-gap: clamp(9px, 2vw, 13px); }
 }
+
+
+/* CSS-only polish: softer surfaces and clearer interaction states */
+.hgi-home-redesign .development-card,
+.hgi-home-redesign .location-card {
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgba(16,40,50,.045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.hgi-home-redesign .development-card:hover,
+.hgi-home-redesign .location-card:hover {
+  box-shadow: 0 10px 24px rgba(16,40,50,.1);
+}
+.hgi-home-redesign .nav-cta,
+.hgi-home-redesign .button-gold,
+.hgi-home-redesign .button-outline,
+.hgi-home-redesign .whatsapp-link {
+  border-radius: 4px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.hgi-home-redesign .nav-cta:hover,
+.hgi-home-redesign .button-gold:hover,
+.hgi-home-redesign .button-outline:hover,
+.hgi-home-redesign .whatsapp-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16,40,50,.12);
+}
+.hgi-home-redesign .nav-links a:not(.nav-cta) {
+  text-underline-offset: 5px;
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+.hgi-home-redesign .nav-links a:not(.nav-cta):hover,
+.hgi-home-redesign .nav-links a:not(.nav-cta):focus-visible {
+  text-decoration-line: underline;
+  text-decoration-color: rgba(225,198,129,.78);
+}
+.enquiry-form input:focus-visible,
+.enquiry-form select:focus-visible,
+.enquiry-form textarea:focus-visible,
+.property-form input:focus-visible,
+.property-form select:focus-visible,
+.property-form textarea:focus-visible,
+.emerald-form input:focus-visible,
+.emerald-form select:focus-visible,
+.emerald-form textarea:focus-visible {
+  outline: 3px solid rgba(194,162,91,.48);
+  outline-offset: 2px;
+  border-color: #c2a25b;
+  box-shadow: 0 0 0 4px rgba(194,162,91,.14);
+}
+.enquiry-form button:focus-visible,
+.property-form button:focus-visible,
+.emerald-form button:focus-visible {
+  outline: 3px solid rgba(194,162,91,.55);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px rgba(194,162,91,.16);
+}
