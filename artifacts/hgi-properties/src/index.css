@@ -1207,3 +1207,70 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   outline-offset: 3px;
   box-shadow: 0 0 0 3px rgba(194,162,91,.16);
 }
+
+
+/* Refined luxury finish for the HGI Properties homepage */
+.hgi-home-redesign .topbar {
+  border-bottom: 1px solid rgba(211,182,109,.28);
+  box-shadow: 0 8px 24px rgba(7,25,32,.14);
+}
+.hgi-home-redesign .hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(211,182,109,.9), rgba(211,182,109,.28) 58%, transparent 86%);
+}
+.hgi-home-redesign .home-section-head .section-label,
+.hgi-home-redesign .feature-copy .section-label,
+.hgi-home-redesign .home-contact .section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: .22em;
+}
+.hgi-home-redesign .home-section-head .section-label::before,
+.hgi-home-redesign .feature-copy .section-label::before,
+.hgi-home-redesign .home-contact .section-label::before {
+  content: "";
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  flex: 0 0 25px;
+  background: currentColor;
+  opacity: .8;
+}
+.hgi-home-redesign .development-card {
+  border-color: #e3ddcf;
+  border-radius: 5px;
+  box-shadow: 0 7px 22px rgba(16,40,50,.055);
+}
+.hgi-home-redesign .development-card:hover {
+  box-shadow: 0 16px 32px rgba(16,40,50,.13);
+}
+.hgi-home-redesign .development-photo img { transition: transform .65s ease, filter .35s ease; }
+.hgi-home-redesign .development-card:hover .development-photo img { transform: scale(1.035); }
+.hgi-home-redesign .location-card {
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 5px;
+}
+.hgi-home-redesign .location-card:hover { border-color: rgba(211,182,109,.8); }
+.hgi-home-redesign .impact {
+  border-top: 1px solid rgba(201,169,94,.32);
+  border-bottom: 1px solid rgba(201,169,94,.24);
+}
+.hgi-home-redesign .feature-copy { position: relative; }
+.hgi-home-redesign .feature-copy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  height: 64%;
+  width: 1px;
+  background: linear-gradient(transparent, rgba(194,162,91,.78), transparent);
+}
+.hgi-home-redesign .home-contact {
+  border-top: 1px solid rgba(211,182,109,.42);
+  border-bottom: 1px solid rgba(211,182,109,.22);
+}
+.hgi-home-redesign .footer { border-top: 1px solid rgba(211,182,109,.22); }
