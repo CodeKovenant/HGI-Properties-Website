@@ -1,7 +1,7 @@
 import { useState, type CSSProperties, type FormEvent } from 'react';
 import {
   ArrowRight, ArrowUpRight, Building2, Check, ChevronRight, Clock3, Compass, House,
-  Instagram, Linkedin, MapPin, Menu, ShieldCheck, Trees, Users, X,
+  Instagram, Linkedin, Mail, MapPin, Menu, Phone, ShieldCheck, Trees, Users, X,
 } from 'lucide-react';
 import heroImage from './assets/hero-nairobi.jpg';
 import lavingtonImage from './assets/property-lavington.jpg';
@@ -259,7 +259,7 @@ function HomePage() {
               <p className="footer-blurb">Creating exceptional spaces and lasting value across Nairobi.</p>
             </div>
             <div><h3>Quick Links</h3><div className="footer-links">{navItems.slice(1).map(([label, href]) => <a href={href} key={href}>{label}</a>)}<a href="#developments">Our Developments</a></div></div>
-            <div className="footer-contact"><h3>Contact Us</h3><p><span aria-hidden="true">P</span> 1 800 987 6543</p><p><span aria-hidden="true">@</span> info@hgiproperties.com</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
+            <div className="footer-contact"><h3>Contact Us</h3><p><Phone size={11} /> 1 800 987 6543</p><p><Mail size={11} /> info@hgiproperties.com</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
             <div><h3>Follow Us</h3><div className="social-links"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={13} /></a><a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={13} /></a><a href="https://www.facebook.com/" aria-label="Facebook"><span aria-hidden="true" style={{ fontWeight: 700, fontSize: 12 }}>f</span></a></div></div>
           </div>
           <div className="footer-bottom"><span>© 2026 HGI Properties. All Rights Reserved.</span><div className="footer-legal"><a href="#contact">Privacy Policy</a><a href="#contact">Terms &amp; Conditions</a></div></div>

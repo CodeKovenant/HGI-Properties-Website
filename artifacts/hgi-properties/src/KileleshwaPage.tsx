@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ArrowDownToLine, ArrowLeft, ArrowRight, BedDouble, Building2, Check,
-  ChevronLeft, ChevronRight, Clock3, CookingPot, Droplets, MapPin,
-  Menu, PanelsTopLeft, ShieldCheck, Trees, Truck, Waves, Zap, X,
+  ChevronLeft, ChevronRight, Clock3, CookingPot, Droplets, Mail, MapPin,
+  Menu, PanelsTopLeft, Phone, ShieldCheck, Trees, Truck, Waves, Zap, X,
 } from 'lucide-react';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import interiorImage from './assets/feature-interior.jpg';
@@ -394,7 +394,7 @@ export default function KileleshwaPage() {
           <div className="footer-main">
             <div><a className="brand" href="/"><img className="brand-logo" src={brandLogo} alt="HGI Properties Ltd" /></a><p className="footer-blurb">Creating exceptional spaces and lasting value across Nairobi.</p></div>
             <div><h3>Quick Links</h3><div className="footer-links"><a href="/">Home</a><a href="/#about">About Us</a><a href="/#developments">Our Developments</a><a href="/#locations">Locations</a><a href="/#why-hgi">Why HGI</a><a href="/#contact">Contact</a></div></div>
-            <div className="footer-contact"><h3>Contact Us</h3><p>1 800 987 6543</p><p>info@hgiproperties.com</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
+            <div className="footer-contact"><h3>Contact Us</h3><p><Phone size={11} /> 1 800 987 6543</p><p><Mail size={11} /> info@hgiproperties.com</p><p><MapPin size={11} /> Nairobi, Kenya</p></div>
             <div><h3>Follow Us</h3><div className="social-links"><a href="https://www.instagram.com/" aria-label="Instagram">in</a><a href="https://www.linkedin.com/" aria-label="LinkedIn">in</a><a href="https://www.facebook.com/" aria-label="Facebook">f</a></div></div>
           </div>
           <div className="footer-bottom"><span>© 2026 HGI Properties. All Rights Reserved.</span><div className="footer-legal"><a href="/#contact">Privacy Policy</a><a href="/#contact">Terms &amp; Conditions</a></div></div>
