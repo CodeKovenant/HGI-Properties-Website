@@ -3,6 +3,7 @@ import {
   ArrowRight, Building2, Compass, House, Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X,
 } from 'lucide-react';
 import emeraldBayImage from './assets/emerald-bay-tower.webp';
+import emeraldBayCardImage from './assets/emerald-bay-aerial-view.webp';
 import lavingtonImage from './assets/property-lavington.jpg';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
@@ -18,7 +19,7 @@ const navItems = [
 
 const developments = [
   {
-    title: 'Emerald Bay Residences', area: 'Nairobi, Kenya', image: emeraldBayImage,
+    title: 'Emerald Bay Residences', area: 'Nairobi, Kenya', image: emeraldBayCardImage,
     description: 'A high-rise residential community with curved green balconies and resort-style shared spaces.',
     features: ['346 Homes', 'G+17 Floors', 'Nairobi'], href: '/developments/emerald-bay',
   },

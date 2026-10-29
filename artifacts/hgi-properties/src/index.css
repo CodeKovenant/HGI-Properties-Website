@@ -921,7 +921,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .development-card { min-width: 0; overflow: hidden; border: 1px solid #e6e2d8; background: #fffefa; box-shadow: 0 4px 16px rgba(25,47,51,.035); }
 .hgi-home-redesign .development-photo { display: block; height: clamp(160px,17vw,220px); }
 .hgi-home-redesign .development-body { padding: 13px 14px 15px; }
-.hgi-home-redesign .development-body h3 { margin: 0 0 5px; color: var(--navy); font: 600 18px/1.2 var(--app-font-serif); }
+.hgi-home-redesign .development-body h3 { margin: 0 0 5px; color: var(--navy); font: 600 18px/1.2 var(--app-font-serif); text-transform: none; }
 .hgi-home-redesign .location-line { display: flex; align-items: center; gap: 5px; color: #766235; font-size: 12px; }
 .hgi-home-redesign .development-view { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; margin-top: 5px; color: var(--navy); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
 .hgi-home-redesign .development-view:hover { color: #96793a; }

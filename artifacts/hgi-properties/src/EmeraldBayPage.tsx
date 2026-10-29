@@ -21,6 +21,24 @@ import serviceDeskImage from './assets/emerald-bay-service-desk.webp';
 import poolTerraceImage from './assets/emerald-bay-pool-terrace.webp';
 import poolTowerImage from './assets/emerald-bay-pool-tower.webp';
 import yogaImage from './assets/emerald-bay-yoga.webp';
+import a1GuestBathroomImage from './assets/emerald-bay-a1-guest-bathroom.webp';
+import a1LivingRoomImage from './assets/emerald-bay-a1-living-room.webp';
+import a2BedroomImage from './assets/emerald-bay-a2-bedroom.webp';
+import a2BathroomImage from './assets/emerald-bay-a2-bathroom.webp';
+import a2LivingRoomImage from './assets/emerald-bay-a2-living-room.webp';
+import a3BedroomImage from './assets/emerald-bay-a3-bedroom.webp';
+import a3LivingRoomImage from './assets/emerald-bay-a3-living-room.webp';
+import a4InteriorImage from './assets/emerald-bay-a4-interior.webp';
+import a5BedroomImage from './assets/emerald-bay-a5-bedroom.webp';
+import a5LivingRoomImage from './assets/emerald-bay-a5-living-room.webp';
+import a6BedroomImage from './assets/emerald-bay-a6-bedroom.webp';
+import a6LivingRoomImage from './assets/emerald-bay-a6-living-room.webp';
+import a1EnsuiteBathroomImage from './assets/emerald-bay-a1-ensuite-bathroom.webp';
+import a1BedroomImage from './assets/emerald-bay-a1-bedroom.webp';
+import balconyImage from './assets/emerald-bay-balcony.webp';
+import balconyDetailImage from './assets/emerald-bay-balcony-detail.webp';
+import diningBarImage from './assets/emerald-bay-dining-bar.webp';
+import aerialViewImage from './assets/emerald-bay-aerial-view.webp';
 
 const gallery = [
   { image: towerImage, alt: 'Emerald Bay residential tower and landscaped grounds' },
@@ -39,6 +57,24 @@ const gallery = [
   { image: poolTerraceImage, alt: 'Pool terrace and lounge seating' },
   { image: poolTowerImage, alt: 'Pool beside the Emerald Bay residential tower' },
   { image: gardenImage, alt: 'Landscaped Emerald Bay courtyard garden' },
+  { image: a1GuestBathroomImage, alt: 'A1 guest bathroom' },
+  { image: a1LivingRoomImage, alt: 'A1 living room' },
+  { image: a2BedroomImage, alt: 'A2 bedroom' },
+  { image: a2BathroomImage, alt: 'A2 bathroom' },
+  { image: a2LivingRoomImage, alt: 'A2 living room' },
+  { image: a3BedroomImage, alt: 'A3 bedroom' },
+  { image: a3LivingRoomImage, alt: 'A3 living room' },
+  { image: a4InteriorImage, alt: 'A4 residence interior' },
+  { image: a5BedroomImage, alt: 'A5 bedroom' },
+  { image: a5LivingRoomImage, alt: 'A5 living room' },
+  { image: a6BedroomImage, alt: 'A6 bedroom' },
+  { image: a6LivingRoomImage, alt: 'A6 living room' },
+  { image: a1EnsuiteBathroomImage, alt: 'A1 ensuite bathroom' },
+  { image: a1BedroomImage, alt: 'A1 bedroom' },
+  { image: balconyImage, alt: 'Balcony outlook over the landscaped grounds' },
+  { image: balconyDetailImage, alt: 'Balcony detail with Emerald Bay’s curved architecture' },
+  { image: diningBarImage, alt: 'Dining bar and lounge' },
+  { image: aerialViewImage, alt: 'Aerial view of Emerald Bay and the surrounding grounds' },
 ];
 
 const designFeatures = [
