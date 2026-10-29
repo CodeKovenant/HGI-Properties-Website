@@ -2205,3 +2205,81 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .development-card { display: flex; flex-direction: column; }
   .hgi-home-redesign .development-photo { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
 }
+
+/* Keep the final type scale after all page-specific and responsive styles. */
+#root .site-shell p:not(.section-label) {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+#root .site-shell h2 { font-size: clamp(27px, 3vw, 36px) !important; }
+#root .site-shell .development-enquiry-copy h2 {
+  font-size: clamp(31px, 3.2vw, 42px) !important;
+}
+#root .site-shell .hero-kicker { font-size: 12px !important; }
+#root .site-shell .emerald-hero-tagline { font-size: 20px !important; }
+#root .site-shell .development-body p,
+#root .site-shell .amenity-card p,
+#root .site-shell .emerald-design-item p,
+#root .site-shell .emerald-amenity-card p,
+#root .site-shell .emerald-residence-body > p:not(.section-label) {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+}
+#root .site-shell .footer-contact p,
+#root .site-shell .contact-aside p { font-size: 13px !important; }
+#root .site-shell .form-message { font-size: 14px !important; }
+.site-shell .nav-links a,
+.site-shell .property-nav-links a { font-size: 14px !important; }
+.site-shell .nav-cta,
+.site-shell .button-gold,
+.site-shell .button-outline,
+.site-shell .button-metal {
+  min-height: 42px;
+  font-size: 13px !important;
+}
+.site-shell .text-link,
+.site-shell .design-story-link,
+.site-shell .development-view,
+.site-shell .apartment-link,
+.site-shell .emerald-text-link,
+.site-shell .map-link,
+.site-shell .whatsapp-link,
+.site-shell .property-whatsapp,
+.site-shell .small-gold,
+.site-shell .enquiry-or,
+.site-shell .back-link,
+.site-shell .detail-location,
+.site-shell .development-lightbox-content figcaption { font-size: 13px !important; }
+.site-shell .section-label,
+.site-shell .eyebrow,
+.site-shell .detail-eyebrow,
+.site-shell .detail-status,
+.site-shell .badge,
+.site-shell .detail-breadcrumb,
+.site-shell .photo-caption,
+.site-shell .amenity-index { font-size: 12px !important; }
+.site-shell .location-line,
+.site-shell .meta-line,
+.site-shell .impact-label,
+.site-shell .feature-point,
+.site-shell .fact-strip span,
+.site-shell .detail-feature-list li,
+.site-shell .apartment-meta,
+.site-shell .travel-facts span,
+.site-shell .emerald-residence-meta { font-size: 12px !important; }
+.site-shell .fact-strip strong { font-size: 16px !important; }
+.site-shell .brand-caption { font-size: 10px !important; }
+.site-shell .development-body h3,
+.site-shell .location-content h3,
+.site-shell .why-item h3,
+.site-shell .amenity-card h3,
+.site-shell .apartment-card h3 { font-size: 17px !important; }
+.site-shell .contact-aside h3,
+.site-shell .footer h3 { font-size: 15px !important; }
+.site-shell label { font-size: 14px !important; }
+.site-shell input,
+.site-shell select,
+.site-shell textarea { font-size: 16px !important; }
+#root .site-shell .footer-blurb,
+#root .site-shell .footer-links a,
+#root .site-shell .footer-bottom { font-size: 13px !important; }
