@@ -11,6 +11,7 @@ import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import brandLogo from './assets/hgi-logo.jpeg';
 import KileleshwaPage from './KileleshwaPage';
 import EmeraldBayPage from './EmeraldBayPage';
+import AdminDashboard from './AdminDashboard';
 
 const navItems = [
   ['Home', '#home'], ['About', '#featured'], ['Developments', '#developments'],
@@ -48,6 +49,7 @@ const locations = [
 ];
 
 function App() {
+  if (window.location.pathname === '/admin') return <AdminDashboard />;
   if (window.location.pathname === '/developments/kileleshwa-apartments') return <KileleshwaPage />;
   if (window.location.pathname === '/developments/emerald-bay') return <EmeraldBayPage />;
   return <HomePage />;

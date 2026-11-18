@@ -27,6 +27,13 @@ if (!basePath) {
   );
 }
 
+const apiProxy = {
+  '/api': {
+    target: process.env.API_URL || 'http://127.0.0.1:3001',
+    changeOrigin: true,
+  },
+};
+
 export default defineConfig({
   base: basePath,
   plugins: [
@@ -68,6 +75,7 @@ export default defineConfig({
     port,
     strictPort: true,
     host: '0.0.0.0',
+    proxy: apiProxy,
     allowedHosts: true,
     fs: {
       strict: true,
@@ -77,5 +85,6 @@ export default defineConfig({
     port,
     host: '0.0.0.0',
     allowedHosts: true,
+    proxy: apiProxy,
   },
 });
