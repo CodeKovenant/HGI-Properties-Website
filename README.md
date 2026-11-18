@@ -36,10 +36,10 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
    assign the user all privileges, and note the full cPanel-prefixed names.
 2. Upload the repository to a directory outside `public_html`, such as
    `~/hgi-properties`. Include the workspace files and `pnpm-lock.yaml`.
-3. In cPanel **Setup Node.js App**, create an application using Node.js 22 or
-   newer. Set the application root to the uploaded repository and the URL to
-   your domain's root. Set the startup file to
-   `artifacts/api-server/dist/index.mjs`.
+3. In cPanel **Setup Node.js App** or **Application Manager**, create an
+   application using Node.js 22. Set the application root to the
+   uploaded repository and the URL to your domain's root. Set the startup file
+   to `app.js` (the repository-root Passenger entry point).
 4. In the app's environment-variable settings, add:
    - `DATABASE_URL=mysql://CPANEL_DB_USER:DB_PASSWORD@localhost/CPANEL_DB_NAME`
    - `ADMIN_API_KEY` to a long, unique secret
@@ -48,19 +48,31 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
    schema:
 
    ```sh
+   set -e
    corepack enable
    pnpm install --frozen-lockfile
-   DATABASE_URL='mysql://CPANEL_DB_USER:DB_PASSWORD@localhost/CPANEL_DB_NAME' pnpm --filter @workspace/db push
+   read -srp "MySQL DATABASE_URL: " DATABASE_URL
+   echo
+   export DATABASE_URL
+   pnpm --filter @workspace/db push
+   unset DATABASE_URL
    BASE_PATH=/ PORT=3000 pnpm --filter @workspace/hgi-properties build
    pnpm --filter @workspace/api-server build
    ```
 
-   Replace the example database credentials with the values from cPanel. If
-   the password contains URL-reserved characters, URL-encode it in
-   `DATABASE_URL`. If Corepack or pnpm is unavailable, ask the host to enable
-   it for your Node.js application.
-6. Restart the Node.js application in cPanel and open `https://your-domain/`.
-   The property manager will be at `https://your-domain/admin`.
+   When prompted, enter the full cPanel MySQL URL using your database
+   credentials. URL-encode reserved characters in the password. If the schema
+   push fails, stop and fix the database URL/permissions before building. If
+   Corepack or pnpm is unavailable, ask the host to enable it for your Node.js
+   application.
+6. Restart the Node.js application in cPanel. If there is no restart button,
+   run `mkdir -p tmp && touch tmp/restart.txt` from the application root.
+7. Verify the deployment:
+   - Open `https://your-domain/` and confirm the HGI home page loads.
+   - Open `https://your-domain/admin` and confirm the admin login appears.
+   - Open `https://your-domain/api/healthz`; it should return `{"status":"ok"}`.
+   - Enter the `ADMIN_API_KEY` from the cPanel app environment, add a test
+     property, confirm it appears, then edit and delete it.
 
 Use HTTPS in production to protect the admin key in transit. Do not upload
 database credentials or the admin key into the public frontend files.
