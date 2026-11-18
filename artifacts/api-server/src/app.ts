@@ -1,4 +1,6 @@
 import express, { type Express } from "express";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import cors from "cors";
 import pinoHttp from "pino-http";
 import router from "./routes";
@@ -30,5 +32,21 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
+
+const webRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../hgi-properties/dist/public",
+);
+
+app.use(express.static(webRoot));
+app.use((req, res, next) => {
+  if (req.method !== "GET" || req.path === "/api" || req.path.startsWith("/api/")) {
+    next();
+    return;
+  }
+  res.sendFile(path.join(webRoot, "index.html"), (error) => {
+    if (error) next(error);
+  });
+});
 
 export default app;
