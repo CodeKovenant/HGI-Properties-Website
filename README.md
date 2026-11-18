@@ -17,27 +17,26 @@ Configure these environment variables for the API server:
 Create/update the MySQL schema after configuring `DATABASE_URL`:
 
 ```sh
-pnpm --filter @workspace/db push
+npm run push --workspace @workspace/db
 ```
 
-Run the API server on port `3001` with `pnpm --filter @workspace/api-server dev`
-and the React app with `pnpm --filter @workspace/hgi-properties dev` (set
-`PORT` and `BASE_PATH=/` for Vite). The Vite dev server forwards `/api` to the
-API server.
+Run the API server on port `3001` with
+`npm run dev --workspace @workspace/api-server` and the React app with
+`npm run dev --workspace @workspace/hgi-properties`. The Vite dev server
+forwards `/api` to the API server.
 
 ## Run on Windows
 
-Use 64-bit Node.js 22, pnpm (through Corepack), and a MySQL server. Create a
-local database and user first; the application needs MySQL for both startup
-and property management.
+Use 64-bit Node.js 22, npm, and a MySQL server. Create a local database and
+user first; the application needs MySQL for both startup and property
+management.
 
 Open PowerShell in the repository folder:
 
 ```powershell
-corepack enable
-pnpm install --frozen-lockfile
+npm ci
 $env:DATABASE_URL = "mysql://hgi_user:your-password@127.0.0.1:3306/hgi_properties"
-pnpm --filter @workspace/db push
+npm run push --workspace @workspace/db
 ```
 
 In the first PowerShell window, configure the database and admin key, then
@@ -47,20 +46,20 @@ start the API:
 $env:DATABASE_URL = "mysql://hgi_user:your-password@127.0.0.1:3306/hgi_properties"
 $env:ADMIN_API_KEY = "replace-with-a-long-random-secret"
 $env:PORT = "3001"
-pnpm --filter @workspace/api-server dev
+npm run dev --workspace @workspace/api-server
 ```
 
 Open a second PowerShell window in the repository and start the website:
 
 ```powershell
 $env:API_URL = "http://127.0.0.1:3001"
-pnpm --filter @workspace/hgi-properties dev
+npm run dev --workspace @workspace/hgi-properties
 ```
 
 Open the Vite URL printed in the terminal (normally
 `http://localhost:5173/`); the dashboard is at `/admin`. The API listens on
 port `3001` by default, and Vite proxies `/api` to it. Build all packages on
-Windows with `pnpm run build`. Install dependencies separately on each
+Windows with `npm run build`. Install dependencies separately on each
 operating system; do not copy `node_modules` from Windows to Linux or vice
 versa.
 
@@ -74,7 +73,7 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
 1. In cPanel **MySQL Database Wizard**, create a database and database user,
    assign the user all privileges, and note the full cPanel-prefixed names.
 2. Upload the repository to a directory outside `public_html`, such as
-   `~/hgi-properties`. Include the workspace files and `pnpm-lock.yaml`.
+   `~/hgi-properties`. Include the workspace files and `package-lock.json`.
 3. In cPanel **Setup Node.js App** or **Application Manager**, create an
    application using Node.js 22. Set the application root to the
    uploaded repository and the URL to your domain's root. Set the startup file
@@ -88,22 +87,19 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
 
    ```sh
    set -e
-   corepack enable
-   pnpm install --frozen-lockfile
+   npm ci
    read -srp "MySQL DATABASE_URL: " DATABASE_URL
    echo
    export DATABASE_URL
-   pnpm --filter @workspace/db push
+   npm run push --workspace @workspace/db
    unset DATABASE_URL
-   BASE_PATH=/ PORT=3000 pnpm --filter @workspace/hgi-properties build
-   pnpm --filter @workspace/api-server build
+   npm run build --workspace @workspace/hgi-properties
+   npm run build --workspace @workspace/api-server
    ```
 
    When prompted, enter the full cPanel MySQL URL using your database
    credentials. URL-encode reserved characters in the password. If the schema
-   push fails, stop and fix the database URL/permissions before building. If
-   Corepack or pnpm is unavailable, ask the host to enable it for your Node.js
-   application.
+   push fails, stop and fix the database URL/permissions before building.
 6. Restart the Node.js application in cPanel. If there is no restart button,
    run `mkdir -p tmp && touch tmp/restart.txt` from the application root.
 7. Verify the deployment:

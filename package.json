@@ -2,13 +2,30 @@
   "name": "workspace",
   "version": "0.0.0",
   "license": "MIT",
+  "workspaces": [
+    "artifacts/*",
+    "lib/*",
+    "lib/integrations/*",
+    "scripts"
+  ],
   "scripts": {
-    "preinstall": "node ./scripts/preinstall.cjs",
-    "build": "pnpm run typecheck && pnpm -r --if-present run build",
+    "build": "npm run typecheck && npm run build --workspaces --if-present",
     "typecheck:libs": "tsc --build",
-    "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck"
+    "typecheck": "npm run typecheck:libs && npm run typecheck --workspaces --if-present"
   },
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "@esbuild-kit/esm-loader": "npm:tsx@^4.21.0",
+    "brace-expansion": "^5.0.12",
+    "esbuild": "0.28.2",
+    "fast-uri": "^3.1.8",
+    "js-yaml": "4.3.2",
+    "proxy-addr": "^2.0.8",
+    "source-map-js": "^1.2.2"
+  },
   "devDependencies": {
     "prettier": "^3.9.10",
     "typescript": "~5.9.3"
