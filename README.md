@@ -93,8 +93,7 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
    export DATABASE_URL
    npm run push --workspace @workspace/db
    unset DATABASE_URL
-   npm run build --workspace @workspace/hgi-properties
-   npm run build --workspace @workspace/api-server
+   npm run build:cpanel
    ```
 
    When prompted, enter the full cPanel MySQL URL using your database
