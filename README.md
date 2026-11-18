@@ -25,6 +25,45 @@ and the React app with `pnpm --filter @workspace/hgi-properties dev` (set
 `PORT` and `BASE_PATH=/` for Vite). The Vite dev server forwards `/api` to the
 API server.
 
+## Run on Windows
+
+Use 64-bit Node.js 22, pnpm (through Corepack), and a MySQL server. Create a
+local database and user first; the application needs MySQL for both startup
+and property management.
+
+Open PowerShell in the repository folder:
+
+```powershell
+corepack enable
+pnpm install --frozen-lockfile
+$env:DATABASE_URL = "mysql://hgi_user:your-password@127.0.0.1:3306/hgi_properties"
+pnpm --filter @workspace/db push
+```
+
+In the first PowerShell window, configure the database and admin key, then
+start the API:
+
+```powershell
+$env:DATABASE_URL = "mysql://hgi_user:your-password@127.0.0.1:3306/hgi_properties"
+$env:ADMIN_API_KEY = "replace-with-a-long-random-secret"
+$env:PORT = "3001"
+pnpm --filter @workspace/api-server dev
+```
+
+Open a second PowerShell window in the repository and start the website:
+
+```powershell
+$env:API_URL = "http://127.0.0.1:3001"
+pnpm --filter @workspace/hgi-properties dev
+```
+
+Open the Vite URL printed in the terminal (normally
+`http://localhost:5173/`); the dashboard is at `/admin`. The API listens on
+port `3001` by default, and Vite proxies `/api` to it. Build all packages on
+Windows with `pnpm run build`. Install dependencies separately on each
+operating system; do not copy `node_modules` from Windows to Linux or vice
+versa.
+
 ## cPanel deployment
 
 This project needs a cPanel hosting plan with **Setup Node.js App** (Passenger)
