@@ -53,7 +53,7 @@ async function request<T>(path: string, key: string, options: RequestInit = {}):
   const response = await fetch(path, {
     ...options,
     headers: {
-      Authorization: `Bearer ${key}`,
+      Authorization: key,
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
       ...options.headers,
     },
@@ -66,9 +66,18 @@ async function request<T>(path: string, key: string, options: RequestInit = {}):
   return response.json() as Promise<T>;
 }
 
+function encodeCredentials(username: string, password: string): string {
+  const bytes = new TextEncoder().encode(`${username}:${password}`);
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return `Basic ${btoa(binary)}`;
+}
+
 function AdminDashboard() {
-  const [apiKey, setApiKey] = useState('');
-  const [keyInput, setKeyInput] = useState('');
+  const [credentials, setCredentials] = useState('');
+  const [username, setUsername] = useState('');
+  const [usernameInput, setUsernameInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
   const [properties, setProperties] = useState<Property[]>([]);
   const [activeView, setActiveView] = useState<'Overview' | 'Properties'>('Overview');
   const [search, setSearch] = useState('');
@@ -86,19 +95,24 @@ function AdminDashboard() {
     setIsLoading(true);
     setError('');
     try {
-      setProperties(await request<Property[]>('/api/admin/properties', apiKey));
+      setProperties(await request<Property[]>('/api/admin/properties', credentials));
     } catch (loadError) {
       const message = loadError instanceof Error ? loadError.message : 'Properties could not be loaded.';
       setError(message);
-      if (message.includes('valid admin key')) setApiKey('');
+      if (message.includes('username and password')) {
+        setCredentials('');
+        setUsername('');
+        setUsernameInput('');
+        setPasswordInput('');
+      }
     } finally {
       setIsLoading(false);
     }
-  }, [apiKey]);
+  }, [credentials]);
 
   useEffect(() => {
-    if (apiKey) void loadProperties();
-  }, [apiKey, loadProperties]);
+    if (credentials) void loadProperties();
+  }, [credentials, loadProperties]);
 
   const filteredProperties = useMemo(() => properties.filter((property) => {
     const matchesSearch = `${property.title} ${property.location} ${property.category}`
@@ -136,7 +150,9 @@ function AdminDashboard() {
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
-    setApiKey(keyInput.trim());
+    setUsername(usernameInput.trim());
+    setCredentials(encodeCredentials(usernameInput.trim(), passwordInput));
+    setPasswordInput('');
   }
 
   async function handleSave(event: FormEvent<HTMLFormElement>) {
@@ -153,7 +169,7 @@ function AdminDashboard() {
     try {
       const saved = await request<Property>(
         editingProperty ? `/api/admin/properties/${editingProperty.id}` : '/api/admin/properties',
-        apiKey,
+        credentials,
         { method: editingProperty ? 'PUT' : 'POST', body: JSON.stringify(payload) },
       );
       setProperties((current) => editingProperty
@@ -172,7 +188,7 @@ function AdminDashboard() {
     setIsSaving(true);
     setError('');
     try {
-      await request<void>(`/api/admin/properties/${deletingProperty.id}`, apiKey, { method: 'DELETE' });
+      await request<void>(`/api/admin/properties/${deletingProperty.id}`, credentials, { method: 'DELETE' });
       setProperties((current) => current.filter((property) => property.id !== deletingProperty.id));
       setDeletingProperty(null);
     } catch (deleteError) {
@@ -187,7 +203,7 @@ function AdminDashboard() {
     setDraft((current) => ({ ...current, [key]: value }));
   }
 
-  if (!apiKey) {
+  if (!credentials) {
     return (
       <main className="admin-login">
         <div className="admin-login-card">
@@ -197,11 +213,14 @@ function AdminDashboard() {
           <div className="admin-login-icon"><Building2 size={22} /></div>
           <p className="admin-eyebrow">Property management</p>
           <h1>Welcome back.</h1>
-          <p className="admin-login-copy">Sign in with your admin access key to manage your developments.</p>
+          <p className="admin-login-copy">Sign in with your admin username and password to manage your developments.</p>
           <form onSubmit={handleLogin}>
-            <label htmlFor="admin-key">Admin access key</label>
-            <input id="admin-key" type="password" autoComplete="current-password" value={keyInput}
-              onChange={(event) => setKeyInput(event.target.value)} placeholder="Enter your access key" required />
+            <label htmlFor="admin-username">Username</label>
+            <input id="admin-username" type="text" autoComplete="username" value={usernameInput}
+              onChange={(event) => setUsernameInput(event.target.value)} placeholder="Enter your username" required />
+            <label htmlFor="admin-password" className="admin-password-label">Password</label>
+            <input id="admin-password" type="password" autoComplete="current-password" value={passwordInput}
+              onChange={(event) => setPasswordInput(event.target.value)} placeholder="Enter your password" required />
             {error && <p className="admin-inline-error" role="alert">{error}</p>}
             <button type="submit" className="admin-primary-button">Continue <ArrowRight size={16} /></button>
           </form>
@@ -234,10 +253,10 @@ function AdminDashboard() {
         </nav>
         <div className="admin-sidebar-bottom">
           <a href="mailto:info@hgiproperties.co.ke"><CircleHelp size={17} /> Help &amp; support</a>
-          <button onClick={() => { setApiKey(''); setKeyInput(''); setProperties([]); }}><LogOut size={17} /> Sign out</button>
+          <button onClick={() => { setCredentials(''); setUsername(''); setUsernameInput(''); setPasswordInput(''); setProperties([]); }}><LogOut size={17} /> Sign out</button>
           <div className="admin-profile">
             <span className="admin-avatar">H</span>
-            <span><strong>HGI Admin</strong><small>Administrator</small></span>
+            <span><strong>{username || 'HGI Admin'}</strong><small>Administrator</small></span>
             <MoreHorizontal size={17} />
           </div>
         </div>

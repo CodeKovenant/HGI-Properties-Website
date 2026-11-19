@@ -3,13 +3,14 @@
 ## Admin dashboard and MySQL
 
 The property manager is available at `/admin`. It uses the API server's
-`/api/admin/properties` endpoints and requires a server-side admin key.
+`/api/admin/properties` endpoints and requires server-side admin credentials.
 
 Configure these environment variables for the API server:
 
 - `DATABASE_URL` — a MySQL connection URL, for example
   `mysql://hgi_user:your-password@localhost:3306/hgi_properties`
-- `ADMIN_API_KEY` — a long, unique secret used to authorize admin requests
+- `ADMIN_USERNAME` — the username used to sign in to the admin dashboard
+- `ADMIN_PASSWORD` — a long, unique password used to authorize admin requests
 - `PORT` — the API server port
 - `API_URL` — optional Vite proxy target for local development (defaults to
   `http://127.0.0.1:3001`)
@@ -39,12 +40,13 @@ $env:DATABASE_URL = "mysql://hgi_user:your-password@127.0.0.1:3306/hgi_propertie
 npm run push --workspace @workspace/db
 ```
 
-In the first PowerShell window, configure the database and admin key, then
-start the API:
+In the first PowerShell window, configure the database and admin credentials,
+then start the API:
 
 ```powershell
 $env:DATABASE_URL = "mysql://hgi_user:your-password@127.0.0.1:3306/hgi_properties"
-$env:ADMIN_API_KEY = "replace-with-a-long-random-secret"
+$env:ADMIN_USERNAME = "hgi-admin"
+$env:ADMIN_PASSWORD = "replace-with-a-long-random-password"
 $env:PORT = "3001"
 npm run dev --workspace @workspace/api-server
 ```
@@ -80,7 +82,8 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
    to `app.js` (the repository-root Passenger entry point).
 4. In the app's environment-variable settings, add:
    - `DATABASE_URL=mysql://CPANEL_DB_USER:DB_PASSWORD@localhost/CPANEL_DB_NAME`
-   - `ADMIN_API_KEY` to a long, unique secret
+   - `ADMIN_USERNAME` to the chosen admin username
+   - `ADMIN_PASSWORD` to a long, unique secret
    Passenger supplies the listening port. Do not hard-code a public port.
 5. In cPanel Terminal, from the repository root, install/build and push the
    schema:
@@ -107,8 +110,8 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
    - Open `https://your-domain/` and confirm the HGI home page loads.
    - Open `https://your-domain/admin` and confirm the admin login appears.
    - Open `https://your-domain/api/healthz`; it should return `{"status":"ok"}`.
-   - Enter the `ADMIN_API_KEY` from the cPanel app environment, add a test
-     property, confirm it appears, then edit and delete it.
+   - Enter the admin username and password from the cPanel app environment, add
+     a test property, confirm it appears, then edit and delete it.
 
-Use HTTPS in production to protect the admin key in transit. Do not upload
-database credentials or the admin key into the public frontend files.
+Use HTTPS in production to protect the admin credentials in transit. Do not
+upload database credentials or the admin password into the public frontend files.

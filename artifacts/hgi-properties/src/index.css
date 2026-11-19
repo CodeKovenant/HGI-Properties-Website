@@ -2132,6 +2132,8 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   top: 100%;
   left: -12px;
   min-width: 170px;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
   padding: 7px;
   background: #102832;
   border: 1px solid rgba(211,182,109,.3);
@@ -2154,12 +2156,54 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 }
 .hgi-home-redesign .development-photo { height: auto; aspect-ratio: 4 / 3; }
 .hgi-home-redesign .development-photo img { object-position: center 45%; }
+.hgi-home-redesign .development-image-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  place-items: center;
+  color: #bda56f;
+  background: linear-gradient(145deg, #1a2a2d, #0b151a);
+}
 .hgi-home-redesign .location-card { height: auto; aspect-ratio: 4 / 3; }
 .hgi-home-redesign .feature-photo img { object-position: center 42%; }
 .hgi-home-redesign .development-photo img,
 .hgi-home-redesign .location-image,
 .hgi-home-redesign .feature-photo img,
 .hgi-home-redesign .home-contact-image { filter: brightness(1.08) saturate(1.03); }
+.hgi-home-redesign .development-load-error {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border: 1px solid rgba(164,78,67,.3);
+  color: #85463e;
+  background: #fff8f6;
+  font-size: 12px;
+}
+.managed-property-page .managed-property-facts { margin-top: 16px; }
+.managed-property-page .managed-property-enquiry { padding: 48px 0; }
+.managed-property-page .managed-property-image-placeholder {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 280px;
+  align-content: center;
+  justify-items: center;
+  gap: 12px;
+  color: #c9aa73;
+  background: linear-gradient(145deg, #172126, #0b0f14);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.managed-property-state {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+}
+.managed-property-state p { color: #b8c2cf; }
 
 @media (max-width: 640px) {
   .hgi-home-redesign .nav-inner { position: relative; }

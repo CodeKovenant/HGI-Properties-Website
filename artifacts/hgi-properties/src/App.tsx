@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowRight, Building2, Compass, House, Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X,
 } from 'lucide-react';
@@ -12,6 +12,8 @@ import brandLogo from './assets/hgi-logo.jpeg';
 import KileleshwaPage from './KileleshwaPage';
 import EmeraldBayPage from './EmeraldBayPage';
 import AdminDashboard from './AdminDashboard';
+import ManagedPropertyPage from './ManagedPropertyPage';
+import type { ManagedProperty } from './propertyTypes';
 
 const navItems = [
   ['Home', '#home'], ['About', '#featured'], ['Developments', '#developments'],
@@ -52,11 +54,45 @@ function App() {
   if (window.location.pathname === '/admin') return <AdminDashboard />;
   if (window.location.pathname === '/developments/kileleshwa-apartments') return <KileleshwaPage />;
   if (window.location.pathname === '/developments/emerald-bay') return <EmeraldBayPage />;
+  const managedPropertyPath = window.location.pathname.match(/^\/developments\/property\/(\d+)$/);
+  if (managedPropertyPath) return <ManagedPropertyPage propertyId={Number(managedPropertyPath[1])} />;
   return <HomePage />;
 }
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [managedProperties, setManagedProperties] = useState<ManagedProperty[]>([]);
+  const [developmentError, setDevelopmentError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/properties')
+      .then(async (response) => {
+        if (!response.ok) {
+          const result = await response.json() as { message?: string };
+          throw new Error(result.message || 'Developments could not be loaded.');
+        }
+        return response.json() as Promise<ManagedProperty[]>;
+      })
+      .then((properties) => {
+        if (active) setManagedProperties(properties);
+      })
+      .catch((loadError: unknown) => {
+        if (active) setDevelopmentError(loadError instanceof Error ? loadError.message : 'Developments could not be loaded.');
+      });
+    return () => { active = false; };
+  }, []);
+
+  const managedDevelopmentCards = managedProperties.map((property) => ({
+    title: property.title,
+    area: property.location,
+    image: property.imageUrl,
+    href: `/developments/property/${property.id}`,
+  }));
+  const allDevelopmentCards = [
+    ...developments.map(({ title, area, image, href }) => ({ title, area, image, href })),
+    ...managedDevelopmentCards,
+  ];
 
   function closeMenu() {
     setMenuOpen(false);
@@ -79,6 +115,9 @@ function HomePage() {
                     <a href={href} onClick={closeMenu}>{label}</a>
                     <div className="nav-dropdown-menu">
                       <a href="/developments/emerald-bay" onClick={closeMenu}>Emerald Bay</a>
+                      {managedProperties.map((property) => (
+                        <a key={property.id} href={`/developments/property/${property.id}`} onClick={closeMenu}>{property.title}</a>
+                      ))}
                     </div>
                   </div>
                 : <a key={href} href={href} onClick={closeMenu} aria-current={href === '#home' ? 'page' : undefined}>{label}</a>
@@ -109,11 +148,14 @@ function HomePage() {
             </div>
             <a className="text-link" href="#contact">View all developments <ArrowRight size={13} /></a>
           </div>
+          {developmentError && <p className="development-load-error" role="alert">{developmentError}</p>}
           <div className="development-grid">
-            {developments.map((project) => (
-              <article className="development-card" key={project.title}>
+            {allDevelopmentCards.map((project) => (
+              <article className="development-card" key={project.href}>
                 <a className="development-photo" href={project.href} aria-label={'View ' + project.title}>
-                  <img src={project.image} alt={project.area + ' residential development'} loading="lazy" />
+                  {project.image
+                    ? <img src={project.image} alt={project.area + ' development'} loading="lazy" />
+                    : <span className="development-image-placeholder" role="img" aria-label="Development image unavailable"><Building2 size={28} /></span>}
                 </a>
                 <div className="development-body">
                   <h3>{project.title}</h3>

@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { Router, type IRouter, type Request, type Response } from "express";
-import { asc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, propertiesTable } from "@workspace/db";
 import { logger } from "../lib/logger";
@@ -20,22 +20,59 @@ const propertySchema = z.object({
 });
 
 function isAuthorized(req: Request): boolean {
-  const expectedKey = process.env.ADMIN_API_KEY;
-  const suppliedKey = req.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
-  if (!expectedKey || !suppliedKey) return false;
+  const expectedUsername = process.env.ADMIN_USERNAME;
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+  const suppliedCredentials = req.get("authorization")?.match(/^Basic\s+([A-Za-z0-9+/]+={0,2})$/i)?.[1];
+  if (!expectedUsername || !expectedPassword || !suppliedCredentials) return false;
 
-  const expected = Buffer.from(expectedKey);
-  const supplied = Buffer.from(suppliedKey);
-  return expected.length === supplied.length && timingSafeEqual(expected, supplied);
+  const expected = Buffer.from(`${expectedUsername}:${expectedPassword}`);
+  const supplied = Buffer.from(suppliedCredentials, "base64").toString("utf8");
+  const suppliedBytes = Buffer.from(supplied);
+  return expected.length === suppliedBytes.length && timingSafeEqual(expected, suppliedBytes);
 }
 
+router.get("/properties", async (_req, res) => {
+  try {
+    const properties = await db
+      .select()
+      .from(propertiesTable)
+      .orderBy(desc(propertiesTable.createdAt));
+    res.json(properties);
+  } catch (error) {
+    databaseError(res, error, "load");
+  }
+});
+
+router.get("/properties/:id", async (req, res) => {
+  const id = propertyIdSchema.safeParse(req.params.id);
+  if (!id.success) {
+    res.status(400).json({ message: "A valid property ID is required." });
+    return;
+  }
+
+  try {
+    const [property] = await db
+      .select()
+      .from(propertiesTable)
+      .where(eq(propertiesTable.id, id.data))
+      .limit(1);
+    if (!property) {
+      res.status(404).json({ message: "Property not found." });
+      return;
+    }
+    res.json(property);
+  } catch (error) {
+    databaseError(res, error, "load");
+  }
+});
+
 router.use("/admin/properties", (req, res, next) => {
-  if (!process.env.ADMIN_API_KEY) {
+  if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD) {
     res.status(503).json({ message: "Admin access is not configured on the server." });
     return;
   }
   if (!isAuthorized(req)) {
-    res.status(401).json({ message: "A valid admin key is required." });
+    res.status(401).json({ message: "A valid admin username and password are required." });
     return;
   }
   next();
@@ -48,9 +85,10 @@ function invalidInput(res: Response, error: z.ZodError) {
   });
 }
 
-function databaseError(res: Response, error: unknown, action: string) {
+function databaseError(res: Response, error: unknown, action: "load" | "create" | "update" | "delete") {
   logger.error({ err: error }, `Unable to ${action} property data`);
-  res.status(500).json({ message: "The property data could not be saved. Please try again." });
+  const pastTense = { load: "loaded", create: "created", update: "updated", delete: "deleted" }[action];
+  res.status(500).json({ message: `The property data could not be ${pastTense}. Please try again.` });
 }
 
 router.get("/admin/properties", async (_req, res) => {
