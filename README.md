@@ -96,6 +96,8 @@ the production frontend from `artifacts/hgi-properties/dist/public`.
    npm run build:cpanel
    ```
 
+   The build sets `BASE_PATH=/` for the domain-root frontend and `PORT=3000`
+   for build-time configuration. Passenger still supplies the runtime port.
    When prompted, enter the full cPanel MySQL URL using your database
    credentials. URL-encode reserved characters in the password. If the schema
    push fails, stop and fix the database URL/permissions before building.
