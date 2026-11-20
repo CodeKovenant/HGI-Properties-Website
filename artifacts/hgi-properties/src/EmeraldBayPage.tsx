@@ -8,6 +8,7 @@ import DevelopmentEnquiry from './DevelopmentEnquiry';
 import DevelopmentGallery from './DevelopmentGallery';
 import brandLogo from './assets/hgi-logo.jpeg';
 import towerImage from './assets/emerald-bay-tower.jpg';
+import emeraldBayVideo from './assets/emerald-bay-video.mp4';
 import gardenImage from './assets/emerald-bay-aerial.jpg';
 import lobbyImage from './assets/emerald-bay-lobby.jpg';
 import gymImage from './assets/emerald-bay-gym.jpg';
@@ -269,9 +270,8 @@ export default function EmeraldBayPage() {
                 ))}
               </div>
             </div>
-            <figure className="emerald-feature-photo">
-              <img src={lobbyImage} alt="Emerald Bay residential lobby with natural light" loading="lazy" />
-              <figcaption>Premium residential arrival spaces</figcaption>
+            <figure className="emerald-feature-video">
+              <video src={emeraldBayVideo} controls playsInline preload="metadata" aria-label="Emerald Bay property video" />
             </figure>
           </div>
         </div>

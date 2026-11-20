@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import emeraldBayImage from './assets/emerald-bay-tower.jpg';
 import emeraldBayCardImage from './assets/emerald-bay-aerial-view.webp';
+import emeraldBayVideo from './assets/emerald-bay-video.mp4';
 import lavingtonImage from './assets/property-lavington.jpg';
 import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
@@ -61,6 +62,7 @@ function App() {
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [heroVideoOpen, setHeroVideoOpen] = useState(true);
   const [managedProperties, setManagedProperties] = useState<ManagedProperty[]>([]);
   const [developmentError, setDevelopmentError] = useState('');
 
@@ -137,6 +139,16 @@ function HomePage() {
             <a className="button-outline" href="#developments">All developments</a>
           </div>
         </div>
+        {heroVideoOpen && (
+          <div className="hero-video-popup" role="dialog" aria-label="Emerald Bay Residences video">
+            <div className="hero-video-dialog">
+              <button className="hero-video-close" type="button" aria-label="Close Emerald Bay video" onClick={() => setHeroVideoOpen(false)}>
+                <X size={20} />
+              </button>
+              <video src={emeraldBayVideo} autoPlay muted controls playsInline aria-label="Emerald Bay property video" />
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="developments section" id="developments">
