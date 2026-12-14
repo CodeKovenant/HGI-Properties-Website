@@ -4,7 +4,7 @@ import {
   ChevronRight, Droplets, Leaf, MapPin, Menu,
   ShieldCheck, Trees, Users, Waves, X, Zap,
 } from 'lucide-react';
-import DevelopmentEnquiry from './DevelopmentEnquiry';
+import DevelopmentEnquiry, { HGI_INFO_EMAIL, sendEnquiryByEmail } from './DevelopmentEnquiry';
 import DevelopmentGallery from './DevelopmentGallery';
 import brandLogo from './assets/hgi-logo.jpeg';
 import towerImage from './assets/emerald-bay-tower.jpg';
@@ -118,7 +118,7 @@ const amenities = [
   { title: 'Vertical balcony gardens', detail: 'Balcony planting brings greenery up the full height of the tower.', icon: Leaf },
   { title: 'High-speed lifts', detail: 'Convenient vertical access throughout the development.', icon: Zap },
   { title: 'Backup power and water', detail: 'Essential backup supplies support everyday living.', icon: Droplets },
-  { title: 'Secure parking', detail: '192 underground parking spaces for residents.', icon: ShieldCheck },
+  { title: 'Secure parking', detail: '195 parking bays for residents.', icon: ShieldCheck },
 ];
 
 const planFacts = [
@@ -127,7 +127,7 @@ const planFacts = [
   ['Saleable residential area', '23,896.72 m²'],
   ['Floor area ratio', '10.42'],
   ['Building density', '53.26%'],
-  ['Underground parking spaces', '192'],
+  ['Parking bays', '195'],
 ];
 
 export default function EmeraldBayPage() {
@@ -148,7 +148,7 @@ export default function EmeraldBayPage() {
       document.head.appendChild(description);
     }
     const previousDescription = description.content;
-    description.content = 'Discover Emerald Bay, a 346-unit high-rise residential community in Nairobi with curved green balconies, thoughtfully planned residences and resort-style amenities.';
+    description.content = 'Discover Emerald Bay, a 320-unit high-rise residential community in Nairobi with curved green balconies, thoughtfully planned residences and resort-style amenities.';
 
     return () => {
       document.title = previousTitle;
@@ -172,9 +172,8 @@ export default function EmeraldBayPage() {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
-    setFormMessage('Your enquiry has not been sent because no submission service is connected. Please contact the sales team directly.');
-    form.reset();
-    setSelectedResidence('');
+    sendEnquiryByEmail(form, 'Emerald Bay');
+    setFormMessage(`Your email app should open with this enquiry addressed to ${HGI_INFO_EMAIL}. Send the email to complete your request.`);
   }
 
   function closeMenu() {
@@ -250,10 +249,10 @@ export default function EmeraldBayPage() {
               <p>Emerald Bay’s flowing balconies create layered vertical green terraces. A resort-style swimming pool, shaded children’s play area, intimate courtyards and elegant lobbies bring a premium residential experience to Nairobi.</p>
             </div>
             <div className="fact-strip emerald-stat-grid" aria-label="Emerald Bay project facts">
-              <div><Building2 size={20} /><strong>346</strong><span>Total units</span></div>
-              <div><ArrowUpRight size={20} /><strong>G+17F</strong><span>Tower height</span></div>
+              <div><Building2 size={20} /><strong>320</strong><span>Total units</span></div>
+              <div><ArrowUpRight size={20} /><strong>3B+G+20F</strong><span>Building configuration</span></div>
               <div><MapPin size={20} /><strong>2,310 m²</strong><span>Site area</span></div>
-              <div><Check size={20} /><strong>192</strong><span>Parking bays</span></div>
+              <div><Check size={20} /><strong>195</strong><span>Parking bays</span></div>
             </div>
           </div>
 
@@ -342,8 +341,6 @@ export default function EmeraldBayPage() {
       <DevelopmentEnquiry
         id="emerald-enquiry"
         description="Contact our sales team to receive the complete project brochure, specification documents, floor-plan material, pricing information and arrange a private consultation for Emerald Bay Nairobi."
-        email="info@emeraldbay-nairobi.com"
-        phone="+254 700 111 222"
         options={residences.map((residence) => residence.name)}
         selectedOption={selectedResidence}
         onOptionChange={setSelectedResidence}

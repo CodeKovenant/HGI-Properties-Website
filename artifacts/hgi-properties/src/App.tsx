@@ -12,6 +12,7 @@ import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import brandLogo from './assets/hgi-logo.jpeg';
 import KileleshwaPage from './KileleshwaPage';
 import EmeraldBayPage from './EmeraldBayPage';
+import { HGI_INFO_EMAIL, HGI_OFFICE_ADDRESS, HGI_PHONE_NUMBERS } from './DevelopmentEnquiry';
 import AdminDashboard from './AdminDashboard';
 import ManagedPropertyPage from './ManagedPropertyPage';
 import type { ManagedProperty } from './propertyTypes';
@@ -25,7 +26,7 @@ const developments = [
   {
     title: 'Emerald Bay Residences', area: 'Nairobi, Kenya', image: emeraldBayCardImage,
     description: 'A high-rise residential community with curved green balconies and resort-style shared spaces.',
-    features: ['346 Homes', 'G+17 Floors', 'Nairobi'], href: '/developments/emerald-bay',
+    features: ['320 Homes', '3B+G+20F', 'Nairobi'], href: '/developments/emerald-bay',
   },
   {
     title: 'Lavington Residences', area: 'Lavington, Nairobi', image: lavingtonImage,
@@ -236,7 +237,7 @@ function HomePage() {
             <h2>Find Your Next<br />Opportunity</h2>
             <p>Speak to our team about our developments.</p>
             <div className="home-contact-actions">
-              <a className="button-gold" href="mailto:info@hgiproperties.co.ke?subject=Property%20enquiry">Enquire now <ArrowRight size={13} /></a>
+              <a className="button-gold" href={`mailto:${HGI_INFO_EMAIL}?subject=Property%20enquiry`}>Enquire now <ArrowRight size={13} /></a>
               <a className="whatsapp-link" href="https://wa.me/254140333666" target="_blank" rel="noopener noreferrer"><MessageCircle size={15} aria-hidden="true" /> Chat on WhatsApp</a>
             </div>
           </div>
@@ -253,7 +254,12 @@ function HomePage() {
               <p className="footer-blurb">Exceptional Developments.<br />Prime Nairobi Locations.</p>
             </div>
             <div><h3>Quick Links</h3><div className="footer-links">{navItems.slice(1).map(([label, href]) => <a href={href} key={href}>{label}</a>)}</div></div>
-            <div className="footer-contact"><h3>Contact Us</h3><p><Phone size={13} /><a href="tel:+254140333666">+254 140 333 666</a></p><p><Mail size={13} /><a href="mailto:info@hgiproperties.co.ke">info@hgiproperties.co.ke</a></p><p><MapPin size={13} /> Nairobi, Kenya</p></div>
+            <div className="footer-contact">
+              <h3>Contact Us</h3>
+              {HGI_PHONE_NUMBERS.map((phone) => <p key={phone}><Phone size={13} /><a href={'tel:' + phone.replace(/[^\d+]/g, '')}>{phone}</a></p>)}
+              <p><Mail size={13} /><a href={'mailto:' + HGI_INFO_EMAIL}>{HGI_INFO_EMAIL}</a></p>
+              <p><MapPin size={13} /> {HGI_OFFICE_ADDRESS}</p>
+            </div>
             <div><h3>Follow Us</h3><div className="social-links"><a href="https://www.instagram.com/" aria-label="Instagram"><Instagram size={15} /></a><a href="https://www.linkedin.com/" aria-label="LinkedIn"><Linkedin size={15} /></a><a href="https://www.facebook.com/" aria-label="Facebook"><span aria-hidden="true" style={{ fontWeight: 700, fontSize: 14 }}>f</span></a></div></div>
           </div>
           <div className="footer-bottom"><span>© 2026 HGI Properties. All Rights Reserved.</span><div className="footer-legal"><a href="#contact">Privacy Policy</a><a href="#contact">Terms &amp; Conditions</a></div></div>

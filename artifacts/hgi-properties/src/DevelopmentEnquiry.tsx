@@ -1,11 +1,21 @@
 import type { FormEventHandler } from 'react';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
+export const HGI_INFO_EMAIL = 'info@hgiproperties.co.ke';
+export const HGI_PHONE_NUMBERS = ['+254 140 333 666', '+254 140 666 888'];
+export const HGI_OFFICE_ADDRESS = 'Gatundu Crescent, Kileleshwa, Nairobi';
+
+export function sendEnquiryByEmail(form: HTMLFormElement, project: string) {
+  const body = Array.from(new FormData(form).entries())
+    .map(([name, value]) => `${name}: ${value}`)
+    .join('\n');
+  const subject = `Enquiry about ${project}`;
+  window.location.href = `mailto:${HGI_INFO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 type DevelopmentEnquiryProps = {
   id: string;
   description: string;
-  email: string;
-  phone: string;
   options: string[];
   selectedOption: string;
   onOptionChange: (value: string) => void;
@@ -17,8 +27,6 @@ type DevelopmentEnquiryProps = {
 export default function DevelopmentEnquiry({
   id,
   description,
-  email,
-  phone,
   options,
   selectedOption,
   onOptionChange,
@@ -27,6 +35,7 @@ export default function DevelopmentEnquiry({
   onChange,
 }: DevelopmentEnquiryProps) {
   const fieldPrefix = id + '-';
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HGI_OFFICE_ADDRESS)}`;
 
   return (
     <section className="development-enquiry" id={id}>
@@ -35,9 +44,9 @@ export default function DevelopmentEnquiry({
           <p className="section-label">Get in touch</p>
           <h2>Schedule a<br /><span>Private Viewing</span></h2>
           <p>{description}</p>
-          <a href={'mailto:' + email}><Mail size={17} aria-hidden="true" />{email}</a>
-          <a href={'tel:' + phone.replace(/[^\d+]/g, '')}><Phone size={17} aria-hidden="true" />{phone}</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=Nairobi%2C+Kenya" target="_blank" rel="noreferrer"><MapPin size={17} aria-hidden="true" />Nairobi, Kenya</a>
+          <a href={'mailto:' + HGI_INFO_EMAIL}><Mail size={17} aria-hidden="true" />{HGI_INFO_EMAIL}</a>
+          {HGI_PHONE_NUMBERS.map((phone) => <a key={phone} href={'tel:' + phone.replace(/[^\d+]/g, '')}><Phone size={17} aria-hidden="true" />{phone}</a>)}
+          <a href={mapUrl} target="_blank" rel="noreferrer"><MapPin size={17} aria-hidden="true" />{HGI_OFFICE_ADDRESS}</a>
         </div>
         <form className="development-enquiry-form" onSubmit={onSubmit} onChange={onChange}>
           <div className="development-enquiry-fields">
