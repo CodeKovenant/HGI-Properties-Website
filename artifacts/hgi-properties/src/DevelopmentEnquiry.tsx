@@ -36,6 +36,8 @@ export default function DevelopmentEnquiry({
 }: DevelopmentEnquiryProps) {
   const fieldPrefix = id + '-';
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(HGI_OFFICE_ADDRESS)}`;
+  const today = new Date();
+  const minimumViewingDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
   return (
     <section className="development-enquiry" id={id}>
@@ -57,6 +59,14 @@ export default function DevelopmentEnquiry({
               <select id={fieldPrefix + 'option'} name="unit" value={selectedOption} onChange={(event) => onOptionChange(event.target.value)} required>
                 <option value="" disabled>Select Unit Type</option>
                 {options.map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+            </label>
+            <label htmlFor={fieldPrefix + 'viewing-date'}>Preferred viewing date<input id={fieldPrefix + 'viewing-date'} name="viewing date" type="date" min={minimumViewingDate} required /></label>
+            <label htmlFor={fieldPrefix + 'viewing-time'}>Preferred time
+              <select id={fieldPrefix + 'viewing-time'} name="viewing time" required defaultValue="">
+                <option value="" disabled>Select a time</option>
+                <option>Morning (9:00 AM–12:00 PM)</option>
+                <option>Afternoon (12:00 PM–4:00 PM)</option>
               </select>
             </label>
             <label className="full-width" htmlFor={fieldPrefix + 'message'}>Message / request documents<textarea id={fieldPrefix + 'message'} name="message" rows={3} /></label>

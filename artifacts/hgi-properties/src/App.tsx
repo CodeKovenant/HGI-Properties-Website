@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowRight, Building2, Compass, House, Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, ShieldCheck, X,
+  ArrowLeft, ArrowRight, Building2, Compass, House, Instagram, Linkedin, Mail, MapPin, Menu, MessageCircle, Phone, Play, ShieldCheck, X,
 } from 'lucide-react';
 import emeraldBayImage from './assets/emerald-bay-tower.jpg';
 import emeraldBayCardImage from './assets/emerald-bay-aerial-view.webp';
@@ -35,7 +35,7 @@ const rpResidencyProperty: ManagedProperty = {
 
 const developments = [
   {
-    title: 'RP Residency Lavington', area: 'Lavington, Nairobi', image: rpResidencyProperty.imageUrl, status: 'Available',
+    title: 'RP Residency', area: 'Lavington, Nairobi', image: rpResidencyProperty.imageUrl, status: 'Available',
     description: 'Luxury 2, 3, and 4-bedroom apartments in a prime Lavington location.',
     features: ['89 Units', '17 Floors', 'Lavington'], href: '/developments/rp-residency-lavington',
   },
@@ -45,14 +45,33 @@ const developments = [
     features: ['320 Homes', '3B+G+20F', 'Kileleshwa'], href: '/developments/emerald-bay',
   },
   {
-    title: 'Westlands Residences', area: 'Westlands, Nairobi', image: neighborhoodImage, status: 'Coming soon',
+    title: 'Westlands', area: 'Westlands, Nairobi', image: neighborhoodImage, status: 'Coming soon',
     description: 'A future residential development planned for Westlands.',
     features: ['Residential', 'Coming soon', 'Westlands'], href: '#contact',
   },
   {
-    title: 'Kilimani Residences', area: 'Kilimani, Nairobi', image: kilimaniImage, status: 'Coming soon',
+    title: 'Kilimani', area: 'Kilimani, Nairobi', image: kilimaniImage, status: 'Coming soon',
     description: 'A future residential development planned for Kilimani.',
     features: ['Residential', 'Coming soon', 'Kilimani'], href: '#contact',
+  },
+];
+
+const heroProperties = [
+  {
+    eyebrow: 'Featured development',
+    title: 'Emerald Bay Residences',
+    location: 'Kileleshwa, Nairobi',
+    description: 'A distinctive high-rise community with considered design, lush shared spaces, and a new perspective on city living.',
+    image: emeraldBayImage,
+    href: '/developments/emerald-bay',
+  },
+  {
+    eyebrow: 'New development',
+    title: 'RP Residency',
+    location: 'Lavington, Nairobi',
+    description: 'Spacious 2, 3, and 4-bedroom homes designed for modern family living in the heart of Lavington.',
+    image: rpResidencyProperty.imageUrl,
+    href: '/developments/rp-residency-lavington',
   },
 ];
 
@@ -68,7 +87,8 @@ function App() {
 
 function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [heroVideoOpen, setHeroVideoOpen] = useState(true);
+  const [heroVideoOpen, setHeroVideoOpen] = useState(false);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
   const [managedProperties, setManagedProperties] = useState<ManagedProperty[]>([]);
   const [developmentError, setDevelopmentError] = useState('');
 
@@ -102,6 +122,14 @@ function HomePage() {
     ...developments.map(({ title, area, image, status, href }) => ({ title, area, image, status, href })),
     ...managedDevelopmentCards,
   ];
+  const activeHeroProperty = heroProperties[heroSlideIndex];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroSlideIndex((currentIndex) => (currentIndex + 1) % heroProperties.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -137,22 +165,24 @@ function HomePage() {
         </div>
       </header>
 
-      <section className="hero" id="home">
+      <section className="hero" id="home" aria-label="Featured properties" aria-roledescription="carousel">
+        {activeHeroProperty.image && <img key={activeHeroProperty.image} className="hero-image" src={activeHeroProperty.image} alt="" />}
         <div className="container hero-content">
-          <p className="hero-kicker">HGI Properties <span /> Nairobi, Kenya</p>
-          <h1>Exceptional<br />Developments.<br /><span>Prime Nairobi<br />Locations.</span></h1>
-          <p className="hero-copy">Thoughtfully designed spaces in Nairobi’s sought-after neighbourhoods.</p>
-          <div className="hero-featured-properties" aria-label="Featured properties">
-            <a className="hero-property-card" href="/developments/emerald-bay">
-              <span>Featured residence</span>
-              <strong>Emerald Bay</strong>
-              <small>Kileleshwa, Nairobi <ArrowRight size={12} /></small>
-            </a>
-            <a className="hero-property-card" href="/developments/rp-residency-lavington">
-              <span>New development</span>
-              <strong>RP Residency</strong>
-              <small>Lavington, Nairobi <ArrowRight size={12} /></small>
-            </a>
+          <div className="hero-slide-copy" aria-live="polite" aria-atomic="true">
+            <p className="hero-kicker">{activeHeroProperty.eyebrow} <span /> {activeHeroProperty.location}</p>
+            <h1>{activeHeroProperty.title}</h1>
+            <p className="hero-copy">{activeHeroProperty.description}</p>
+            <div className="hero-actions">
+              <a className="button-gold" href={activeHeroProperty.href}>Explore property <ArrowRight size={13} /></a>
+              {heroSlideIndex === 0 && <button className="button-outline" type="button" onClick={() => setHeroVideoOpen(true)}><Play size={13} /> Watch film</button>}
+            </div>
+          </div>
+          <div className="hero-slider-controls" aria-label="Featured property slides">
+            <button type="button" className="hero-slider-arrow" aria-label="Previous property" onClick={() => setHeroSlideIndex((heroSlideIndex + heroProperties.length - 1) % heroProperties.length)}><ArrowLeft size={17} /></button>
+            {heroProperties.map((property, index) => (
+              <button key={property.title} type="button" className={'hero-slider-dot' + (index === heroSlideIndex ? ' active' : '')} aria-label={'Show ' + property.title} aria-current={index === heroSlideIndex ? 'true' : undefined} onClick={() => setHeroSlideIndex(index)} />
+            ))}
+            <button type="button" className="hero-slider-arrow" aria-label="Next property" onClick={() => setHeroSlideIndex((heroSlideIndex + 1) % heroProperties.length)}><ArrowRight size={17} /></button>
           </div>
         </div>
         {heroVideoOpen && (

@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowRight, ArrowUp, ArrowUpRight, Building2, Check, ChevronRight, MapPin, Menu, X,
 } from 'lucide-react';
 import brandLogo from './assets/hgi-logo.jpeg';
 import DevelopmentGallery from './DevelopmentGallery';
+import DevelopmentEnquiry, { HGI_INFO_EMAIL, sendEnquiryByEmail } from './DevelopmentEnquiry';
 import type { ManagedProperty } from './propertyTypes';
 
 type ManagedPropertyPageProps = {
@@ -20,10 +21,18 @@ const rpResidencyGallery = [
   'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-9.jpeg',
 ];
 
+const rpResidenceOptions = [
+  '2 Bedroom Apartment | Type A',
+  '3 Bedroom Apartment | Type A',
+  '4 Bedroom Apartment',
+];
+
 export default function ManagedPropertyPage({ propertyId, staticProperty }: ManagedPropertyPageProps) {
   const [property, setProperty] = useState<ManagedProperty | null>(staticProperty ?? null);
   const [error, setError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedResidence, setSelectedResidence] = useState('');
+  const [formMessage, setFormMessage] = useState('');
 
   useEffect(() => {
     if (staticProperty) {
@@ -64,7 +73,17 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
   }
 
   const heroImage = property.imageUrl;
-  const enquiryHref = `mailto:info@hgiproperties.co.ke?subject=${encodeURIComponent(`Enquiry about ${property.title}`)}`;
+  const propertyTitle = property.title;
+  const enquiryHref = `mailto:info@hgiproperties.co.ke?subject=${encodeURIComponent(`Enquiry about ${propertyTitle}`)}`;
+  const isRpResidency = propertyTitle === 'RP Residency Lavington';
+
+  function submitEnquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    sendEnquiryByEmail(form, propertyTitle);
+    setFormMessage(`Your email app should open with this enquiry addressed to ${HGI_INFO_EMAIL}. Send the email to complete your request.`);
+  }
 
   return (
     <main className="site-shell detail-page emerald-page managed-property-page" id="top">
@@ -81,13 +100,13 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
             <a href="/#featured">About</a>
             <a className="active" href="/#developments" aria-current="page">Our Developments</a>
             <a href="/#contact">Contact</a>
-            <a className="nav-cta" href={enquiryHref} onClick={() => setMenuOpen(false)}>Enquire now <ArrowRight size={12} /></a>
+            <a className="nav-cta" href={isRpResidency ? '#property-enquiry' : enquiryHref} onClick={() => setMenuOpen(false)}>{isRpResidency ? 'Book a viewing' : 'Enquire now'} <ArrowRight size={12} /></a>
           </nav>
         </div>
       </header>
 
       <nav className="detail-breadcrumb container" aria-label="Breadcrumb">
-        <a href="/">Home</a><ChevronRight size={11} /><a href="/#developments">Our Developments</a><ChevronRight size={11} /><span aria-current="page">{property.title}</span>
+        <a href="/">Home</a><ChevronRight size={11} /><a href="/#developments">Our Developments</a><ChevronRight size={11} /><span aria-current="page">{propertyTitle}</span>
       </nav>
 
       <section className="detail-hero emerald-detail-hero" style={{ backgroundImage: heroImage ? `url("${heroImage}")` : 'linear-gradient(90deg, #07090d, #172126)' }}>
@@ -100,7 +119,7 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
           <p className="detail-lede">{property.description}</p>
           <div className="detail-hero-actions">
             <a className="button-gold" href="#property-overview">Discover this development <ArrowRight size={13} /></a>
-            <a className="button-outline" href={enquiryHref}>Enquire now <ArrowRight size={13} /></a>
+            <a className="button-outline" href={isRpResidency ? '#property-enquiry' : enquiryHref}>{isRpResidency ? 'Book a viewing' : 'Enquire now'} <ArrowRight size={13} /></a>
           </div>
         </div>
       </section>
@@ -242,14 +261,27 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
         </div>
       </section>
 
-      <section className="connectivity-section emerald-masterplan managed-property-enquiry" id="property-enquiry">
-        <div className="container">
-          <p className="section-label">Your next move</p>
-          <h2>Discover {property.title}.</h2>
-          <p className="emerald-section-copy">Speak with the HGI Properties team for more information about this development.</p>
-          <a className="button-gold" href={enquiryHref}>Enquire about this property <ArrowRight size={13} /></a>
-        </div>
-      </section>
+      {isRpResidency ? (
+        <DevelopmentEnquiry
+          id="property-enquiry"
+          description="Contact our sales team for apartment details, pricing and to arrange a private viewing at RP Residency Lavington."
+          options={rpResidenceOptions}
+          selectedOption={selectedResidence}
+          onOptionChange={setSelectedResidence}
+          onSubmit={submitEnquiry}
+          message={formMessage}
+          onChange={() => setFormMessage('')}
+        />
+      ) : (
+        <section className="connectivity-section emerald-masterplan managed-property-enquiry" id="property-enquiry">
+          <div className="container">
+            <p className="section-label">Your next move</p>
+            <h2>Discover {property.title}.</h2>
+            <p className="emerald-section-copy">Speak with the HGI Properties team for more information about this development.</p>
+            <a className="button-gold" href={enquiryHref}>Enquire about this property <ArrowRight size={13} /></a>
+          </div>
+        </section>
+      )}
 
       <footer className="emerald-footer">
         <div className="container emerald-footer-inner">

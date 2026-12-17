@@ -945,20 +945,25 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .nav-links .nav-cta { min-height: 38px; padding: 0 15px; background: var(--gold); color: var(--navy); font-size: 11px; }
 .hgi-home-redesign .nav-links .nav-cta:hover { background: #d4b66f; }
 .hgi-home-redesign .menu-toggle { display: none; }
-.hgi-home-redesign .hero { height: clamp(430px, 43vw, 590px); min-height: 410px; background-position: center 52%; }
-.hgi-home-redesign .hero::before { background: linear-gradient(90deg, rgba(6,19,26,.88) 0%, rgba(8,22,28,.70) 34%, rgba(8,22,28,.18) 57%, transparent 74%); }
-.hgi-home-redesign .hero-content { width: min(1220px, calc(100% - 64px)); padding: 30px 0; }
+.hgi-home-redesign .hero { height: clamp(430px, 43vw, 590px); min-height: 410px; background-image: none; overflow: hidden; }
+.hgi-home-redesign .hero-image { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; animation: hero-image-in .55s ease both; }
+.hgi-home-redesign .hero::before { z-index: 1; background: linear-gradient(90deg, rgba(6,19,26,.88) 0%, rgba(8,22,28,.70) 34%, rgba(8,22,28,.18) 57%, transparent 74%); }
+.hgi-home-redesign .hero-content { z-index: 2; width: min(1220px, calc(100% - 64px)); padding: 30px 0; }
+.hgi-home-redesign .hero-slide-copy { max-width: 610px; }
+.hgi-home-redesign .hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #e4ca86; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hgi-home-redesign .hero-kicker span { width: 22px; height: 1px; background: currentColor; }
 .hgi-home-redesign .hero h1 { max-width: 570px; margin: 0 0 17px; color: #fff; font: 500 clamp(43px, 5vw, 66px)/1.01 var(--app-font-serif); letter-spacing: -.035em; }
-.hgi-home-redesign .hero h1 span { color: #d9bb75; }
 .hgi-home-redesign .hero-copy { max-width: 410px; margin: 0; color: rgba(255,255,255,.88); font-size: 16px; line-height: 1.55; }
 .hgi-home-redesign .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hgi-home-redesign .hero-actions .button-gold, .hgi-home-redesign .hero-actions .button-outline { min-height: 42px; padding-inline: 17px; font-size: 11px; }
-.hgi-home-redesign .hero-featured-properties { position: absolute; right: 32px; bottom: 42px; display: grid; grid-template-columns: repeat(2, minmax(150px, 190px)); gap: 10px; }
-.hgi-home-redesign .hero-property-card { min-height: 118px; display: flex; flex-direction: column; justify-content: flex-end; padding: 15px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.24); background: rgba(7,24,31,.82); backdrop-filter: blur(8px); }
-.hgi-home-redesign .hero-property-card:hover { border-color: #d9bb75; background: rgba(7,24,31,.92); }
-.hgi-home-redesign .hero-property-card > span { margin-bottom: 9px; color: #d9bb75; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.hgi-home-redesign .hero-property-card strong { font: 600 18px/1.15 var(--app-font-serif); }
-.hgi-home-redesign .hero-property-card small { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: rgba(255,255,255,.78); font-size: 9px; }
+.hgi-home-redesign .hero-slider-controls { position: absolute; right: 0; bottom: 31px; display: flex; align-items: center; gap: 13px; }
+.hgi-home-redesign .hero-slider-arrow { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.52); background: rgba(7,24,31,.38); color: #fff; cursor: pointer; transition: background .2s, border-color .2s; }
+.hgi-home-redesign .hero-slider-arrow:hover, .hgi-home-redesign .hero-slider-arrow:focus-visible { border-color: #d9bb75; background: rgba(7,24,31,.8); }
+.hgi-home-redesign .hero-slider-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.55); cursor: pointer; }
+.hgi-home-redesign .hero-slider-dot.active { width: 21px; border-radius: 4px; background: #d9bb75; }
+.hgi-home-redesign .hero-slider-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hgi-home-redesign .hero-video-popup { z-index: 40; }
+@keyframes hero-image-in { from { opacity: .35; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }
 .hgi-home-redesign .button-gold { background: linear-gradient(120deg,#d9bc78,#b8944e); color: #102832; }
 .hgi-home-redesign .button-gold:hover { background: #dfc483; }
 .hgi-home-redesign .developments { padding: 34px 0 38px; background: #fbfaf6; }
@@ -1054,18 +1059,18 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .nav-links .nav-cta { min-height: 28px; margin: 0; padding: 0 6px; font-size: clamp(9px,1.65vw,10px); }
   .hgi-home-redesign .nav-links .nav-cta svg { width: 10px; }
   .hgi-home-redesign .container { width: calc(100% - 28px); }
-  .hgi-home-redesign .hero { height: clamp(300px,62vw,390px); min-height: 300px; background-position: 58% center; }
+  .hgi-home-redesign .hero { height: clamp(390px,78vw,490px); min-height: 390px; }
+  .hgi-home-redesign .hero-image { object-position: 58% center; }
   .hgi-home-redesign .hero::before { background: linear-gradient(90deg,rgba(5,19,26,.9) 0%,rgba(5,19,26,.72) 38%,rgba(5,19,26,.28) 65%,transparent 86%); }
-  .hgi-home-redesign .hero-content { width: calc(100% - 36px); padding: 20px 0; }
+  .hgi-home-redesign .hero-content { width: calc(100% - 36px); padding: 25px 0 76px; }
+  .hgi-home-redesign .hero-slide-copy { max-width: 420px; }
+  .hgi-home-redesign .hero-kicker { max-width: 100%; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; font-size: 8px; }
   .hgi-home-redesign .hero h1 { max-width: 350px; margin-bottom: 11px; font-size: clamp(31px,6.8vw,43px); line-height: 1.02; }
   .hgi-home-redesign .hero-copy { max-width: 340px; font-size: 13px; line-height: 1.45; }
   .hgi-home-redesign .hero-actions { gap: 7px; margin-top: 14px; }
   .hgi-home-redesign .hero-actions .button-gold, .hgi-home-redesign .hero-actions .button-outline { min-height: 33px; padding-inline: 9px; font-size: 9px; }
-  .hgi-home-redesign .hero-featured-properties { left: 18px; right: 18px; bottom: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .hgi-home-redesign .hero-property-card { min-height: 72px; padding: 9px 10px; }
-  .hgi-home-redesign .hero-property-card > span { margin-bottom: 5px; font-size: 7px; }
-  .hgi-home-redesign .hero-property-card strong { font-size: 14px; }
-  .hgi-home-redesign .hero-property-card small { margin-top: 5px; font-size: 8px; }
+  .hgi-home-redesign .hero-slider-controls { right: 0; bottom: 15px; gap: 10px; }
+  .hgi-home-redesign .hero-slider-arrow { width: 31px; height: 31px; }
   .hgi-home-redesign .developments { padding: 22px 0 24px; }
   .hgi-home-redesign .home-section-head { gap: 8px; margin-bottom: 12px; }
   .hgi-home-redesign .section-label { font-size: 9px; }
