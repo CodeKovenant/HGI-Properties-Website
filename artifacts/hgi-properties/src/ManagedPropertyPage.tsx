@@ -3,12 +3,22 @@ import {
   ArrowRight, ArrowUp, ArrowUpRight, Building2, Check, ChevronRight, MapPin, Menu, X,
 } from 'lucide-react';
 import brandLogo from './assets/hgi-logo.jpeg';
+import DevelopmentGallery from './DevelopmentGallery';
 import type { ManagedProperty } from './propertyTypes';
 
 type ManagedPropertyPageProps = {
   propertyId: number;
   staticProperty?: ManagedProperty;
 };
+
+const rpResidencyGallery = [
+  'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-1.jpeg',
+  'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-4.jpeg',
+  'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-6.jpeg',
+  'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-7.jpeg',
+  'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-8.jpeg',
+  'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-9.jpeg',
+];
 
 export default function ManagedPropertyPage({ propertyId, staticProperty }: ManagedPropertyPageProps) {
   const [property, setProperty] = useState<ManagedProperty | null>(staticProperty ?? null);
@@ -97,11 +107,13 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
 
       <nav className="property-section-nav" aria-label="On this page">
         <div className="container property-section-nav-inner">
-          <span className="property-nav-title">{property.title}</span>
+          <span className="property-nav-title">{property.title === 'RP Residency Lavington' ? 'RP Residency' : property.title}</span>
           <div className="property-nav-links">
-            <a href="#property-overview">Overview</a>
-            <a href="#property-details">Development details</a>
-            <a href="#property-enquiry">Enquiries</a>
+            {property.title === 'RP Residency Lavington' ? (
+              <><a href="#property-overview">Overview</a><a href="#rp-gallery">Gallery</a><a href="#rp-residences">Residences</a><a href="#rp-features">Amenities</a><a href="#property-enquiry">Viewing</a></>
+            ) : (
+              <><a href="#property-overview">Overview</a><a href="#property-details">Development details</a><a href="#property-enquiry">Enquiries</a></>
+            )}
           </div>
         </div>
       </nav>
@@ -122,6 +134,91 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
             </div>
           </div>
 
+          {property.title === 'RP Residency Lavington' && (
+            <>
+              <div id="rp-gallery">
+                <DevelopmentGallery
+                  photos={rpResidencyGallery.map((image, index) => ({ image, alt: `RP Residency Lavington view ${index + 1}` }))}
+                  label="RP Residency photo gallery"
+                />
+              </div>
+
+              <section className="rp-residency-details" aria-label="RP Residency property details">
+                <div>
+                  <p className="section-label">Pricing</p>
+                  <h2>Apartment options</h2>
+                  <div className="rp-price-grid">
+                    <article><span>2 Bedroom</span><strong>KES 18,500,000</strong><small>123.6 sqm</small></article>
+                    <article><span>3 Bedroom + DSQ</span><strong>KES 36,600,000</strong><small>237.8 sqm</small></article>
+                    <article><span>4 Bedroom + DSQ</span><strong>KES 51,000,000</strong><small>345.6 sqm</small></article>
+                  </div>
+                </div>
+
+                <div className="rp-feature-grid" id="rp-features">
+                  <article>
+                    <p className="section-label">Exclusive features</p>
+                    <h2>Designed for modern living</h2>
+                    <ul>
+                      <li>89 units across 17 floors, with 45 available for sale</li>
+                      <li>Spacious apartments from 123.6 sqm to 345.6 sqm</li>
+                      <li>Modern kitchens with high-end finishes</li>
+                      <li>All ensuite bedrooms and private balconies</li>
+                      <li>Heated rooftop swimming pool and fitness facilities</li>
+                      <li>24-hour security and advanced safety features</li>
+                    </ul>
+                  </article>
+                  <article>
+                    <p className="section-label">Shared facilities</p>
+                    <h2>Everyday conveniences</h2>
+                    <ul>
+                      <li>Heated rooftop pool</li>
+                      <li>Fully equipped gym</li>
+                      <li>Children’s playground and jogging track</li>
+                      <li>Borehole water supply</li>
+                      <li>Ample parking and backup generator</li>
+                      <li>Terraced gardens and 24-hour security</li>
+                    </ul>
+                  </article>
+                </div>
+
+                <div id="rp-residences">
+                  <p className="section-label">Apartment types</p>
+                  <h2>Choose your residence</h2>
+                  <div className="rp-apartment-grid">
+                    <article>
+                      <h3>2 Bedroom Apartment | Type A</h3>
+                      <strong>123.6 sqm</strong>
+                      <p>Balcony adjoining the living room, spacious kitchen storage, master ensuite, and 2 parking slots per apartment.</p>
+                    </article>
+                    <article>
+                      <h3>3 Bedroom Apartment | Type A</h3>
+                      <strong>237.8 sqm</strong>
+                      <p>Spacious living room, natural light, high-quality kitchen finishes, all ensuite bedrooms, and 2 parking slots per apartment.</p>
+                    </article>
+                    <article>
+                      <h3>4 Bedroom Apartment</h3>
+                      <strong>345.6 sqm</strong>
+                      <p>Two balconies with scenic views, spacious living room, high-end kitchen finishes, all ensuite bedrooms, and 2 parking slots per apartment.</p>
+                    </article>
+                  </div>
+                </div>
+
+                <div className="rp-booking-note">
+                  <div>
+                    <p className="section-label">Viewing</p>
+                    <strong>Available by appointment only</strong>
+                    <span>Ready for occupation: December 2026</span>
+                  </div>
+                  <div>
+                    <a className="button-gold" href="tel:+254784448888">Call 0784 448 888</a>
+                    <a className="button-outline" href="https://wa.me/254784448888" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                  </div>
+                </div>
+              </section>
+            </>
+          )}
+
+          {property.title !== 'RP Residency Lavington' && (
           <div className="design-section emerald-detail-grid" id="property-details">
             <div className="emerald-features">
               <p className="section-label">Development details</p>
@@ -141,6 +238,7 @@ export default function ManagedPropertyPage({ propertyId, staticProperty }: Mana
               <figcaption>{property.title} · {property.location}</figcaption>
             </figure>
           </div>
+          )}
         </div>
       </section>
 

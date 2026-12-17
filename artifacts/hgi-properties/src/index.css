@@ -1200,6 +1200,42 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 /* Navigation spacing polish: give each horizontal link more room */
 .hgi-home-redesign .nav-links { column-gap: clamp(20px, 2.2vw, 32px); }
 
+.rp-residency-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 210px;
+  gap: 10px;
+  margin: 34px 0;
+}
+.rp-residency-gallery figure { min-width: 0; margin: 0; overflow: hidden; background: #0d2028; }
+.rp-residency-gallery figure:first-child { grid-column: span 2; }
+.rp-residency-gallery img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.managed-property-page .gallery-section { background: var(--paper); }
+.managed-property-page .rp-residency-details { display: grid; gap: 42px; margin: 36px 0 48px; }
+.rp-residency-details h2 { margin: 4px 0 18px; }
+.rp-price-grid, .rp-apartment-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rp-price-grid article, .rp-apartment-grid article { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 18px; border: 1px solid #e2ddcf; background: #fffefa; }
+.rp-price-grid span, .rp-apartment-grid h3 { color: var(--navy); font: 600 16px/1.25 var(--app-font-serif); }
+.rp-price-grid strong { color: #927a41; font-size: 17px; }
+.rp-price-grid small { color: #6b7778; }
+.rp-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.rp-feature-grid ul { display: grid; gap: 8px; margin: 0; padding-left: 18px; color: #667578; line-height: 1.55; }
+.rp-apartment-grid strong { color: #927a41; }
+.rp-apartment-grid p { margin: 0; color: #667578; line-height: 1.55; }
+.rp-booking-note { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px; background: #10252e; color: #fff; }
+.rp-booking-note > div:first-child { display: grid; gap: 5px; }
+.rp-booking-note > div:last-child { display: flex; gap: 8px; }
+.rp-booking-note span { color: rgba(255,255,255,.72); }
+@media (max-width: 640px) {
+  .rp-residency-details { gap: 28px; }
+  .rp-price-grid, .rp-apartment-grid, .rp-feature-grid { grid-template-columns: 1fr; }
+  .rp-booking-note { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .rp-residency-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; gap: 7px; margin: 22px 0; }
+  .rp-residency-gallery figure:first-child { grid-column: span 2; }
+}
+
 .floating-whatsapp {
   position: fixed;
   right: 22px;

@@ -26,7 +26,7 @@ const rpResidencyProperty: ManagedProperty = {
   location: 'Off James Gichuru Road, Lavington, Nairobi',
   category: 'Apartments',
   status: 'Coming soon',
-  description: 'Luxury 2, 3, and 4-bedroom apartments with expansive layouts, modern finishes, and family-friendly amenities in the heart of Lavington. Ready for occupation in December 2026.',
+  description: 'RP Residence is an experience of modern family living in Kinga’ra Close, off James Gichuru Road. These 2, 3, and 4-bedroom apartments offer expansive layouts, cutting-edge design, and family-friendly amenities in the heart of Lavington. Ready for occupation in December 2026.',
   imageUrl: 'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-1.jpeg',
   units: 89,
   floors: 17,
