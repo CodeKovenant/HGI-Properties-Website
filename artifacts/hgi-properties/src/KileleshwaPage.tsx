@@ -216,7 +216,7 @@ export default function KileleshwaPage() {
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
           <nav id="detail-navigation" className={`nav-links${menuOpen ? ' open' : ''}`} aria-label="Main navigation">
-            <a href="/">Home</a><a href="/#about">About Us</a><a className="active" href="/#developments" aria-current="page">Our Developments</a><a href="/#locations">Locations</a><a href="/#why-hgi">Why HGI</a><a href="/#contact">Contact</a>
+            <a href="/">Home</a><a href="/#about">About Us</a><a className="active" href="/#developments" aria-current="page">Our Developments</a><a href="/#why-hgi">Why HGI</a><a href="/#contact">Contact</a>
             <a className="nav-cta" href="#property-enquiry">Book a viewing <ArrowRight size={12} /></a>
           </nav>
         </div>

@@ -5,8 +5,6 @@ import {
 import emeraldBayImage from './assets/emerald-bay-tower.jpg';
 import emeraldBayCardImage from './assets/emerald-bay-aerial-view.webp';
 import emeraldBayVideo from './assets/emerald-bay-video.mp4';
-import lavingtonImage from './assets/property-lavington.jpg';
-import kileleshwaImage from './assets/property-kileleshwa.jpg';
 import kilimaniImage from './assets/property-kilimani.jpg';
 import neighborhoodImage from './assets/nairobi-neighborhood.jpg';
 import brandLogo from './assets/hgi-logo.jpeg';
@@ -19,43 +17,50 @@ import type { ManagedProperty } from './propertyTypes';
 
 const navItems = [
   ['Home', '#home'], ['About', '#featured'], ['Developments', '#developments'],
-  ['Locations', '#locations'], ['Contact', '#contact'],
+  ['Contact', '#contact'],
 ];
+
+const rpResidencyProperty: ManagedProperty = {
+  id: 0,
+  title: 'RP Residency Lavington',
+  location: 'Off James Gichuru Road, Lavington, Nairobi',
+  category: 'Apartments',
+  status: 'Coming soon',
+  description: 'Luxury 2, 3, and 4-bedroom apartments with expansive layouts, modern finishes, and family-friendly amenities in the heart of Lavington. Ready for occupation in December 2026.',
+  imageUrl: 'https://commercialpropertykenya.com/wp-content/uploads/2024/09/PR-Residency-1.jpeg',
+  units: 89,
+  floors: 17,
+  price: 'From KES 18.5M',
+};
 
 const developments = [
   {
-    title: 'Emerald Bay Residences', area: 'Nairobi, Kenya', image: emeraldBayCardImage,
+    title: 'RP Residency Lavington', area: 'Lavington, Nairobi', image: rpResidencyProperty.imageUrl, status: 'Available',
+    description: 'Luxury 2, 3, and 4-bedroom apartments in a prime Lavington location.',
+    features: ['89 Units', '17 Floors', 'Lavington'], href: '/developments/rp-residency-lavington',
+  },
+  {
+    title: 'Emerald Bay Residences', area: 'Kileleshwa, Nairobi', image: emeraldBayCardImage, status: 'Available',
     description: 'A high-rise residential community with curved green balconies and resort-style shared spaces.',
-    features: ['320 Homes', '3B+G+20F', 'Nairobi'], href: '/developments/emerald-bay',
+    features: ['320 Homes', '3B+G+20F', 'Kileleshwa'], href: '/developments/emerald-bay',
   },
   {
-    title: 'Lavington Residences', area: 'Lavington, Nairobi', image: lavingtonImage,
-    description: 'Contemporary residences designed for refined urban living.',
-    features: ['Residential', 'Completed', 'Lavington'], href: '#contact',
+    title: 'Westlands Residences', area: 'Westlands, Nairobi', image: neighborhoodImage, status: 'Coming soon',
+    description: 'A future residential development planned for Westlands.',
+    features: ['Residential', 'Coming soon', 'Westlands'], href: '#contact',
   },
   {
-    title: 'Kileleshwa Apartments', area: 'Kileleshwa, Nairobi', image: kileleshwaImage,
-    description: 'A distinguished development in a prime location with exceptional connectivity.',
-    features: ['Residential', 'Completed', 'Kileleshwa'], href: '/developments/kileleshwa-apartments',
+    title: 'Kilimani Residences', area: 'Kilimani, Nairobi', image: kilimaniImage, status: 'Coming soon',
+    description: 'A future residential development planned for Kilimani.',
+    features: ['Residential', 'Coming soon', 'Kilimani'], href: '#contact',
   },
-  {
-    title: 'Kilimani Residences', area: 'Kilimani, Nairobi', image: kilimaniImage,
-    description: 'A vibrant development offering residential and commercial spaces.',
-    features: ['Residential', 'Completed', 'Kilimani'], href: '#contact',
-  },
-];
-
-const locations = [
-  { title: 'LAVINGTON', body: 'Established. Exclusive.', image: lavingtonImage },
-  { title: 'KILELESHWA', body: 'Modern. Connected.', image: kileleshwaImage },
-  { title: 'KILIMANI', body: 'Vibrant. Convenient.', image: kilimaniImage },
-  { title: 'RIVERSIDE / WESTLANDS', body: 'Prestigious. Central.', image: neighborhoodImage },
 ];
 
 function App() {
   if (window.location.pathname === '/admin') return <AdminDashboard />;
   if (window.location.pathname === '/developments/kileleshwa-apartments') return <KileleshwaPage />;
   if (window.location.pathname === '/developments/emerald-bay') return <EmeraldBayPage />;
+  if (window.location.pathname === '/developments/rp-residency-lavington') return <ManagedPropertyPage propertyId={0} staticProperty={rpResidencyProperty} />;
   const managedPropertyPath = window.location.pathname.match(/^\/developments\/property\/(\d+)$/);
   if (managedPropertyPath) return <ManagedPropertyPage propertyId={Number(managedPropertyPath[1])} />;
   return <HomePage />;
@@ -90,10 +95,11 @@ function HomePage() {
     title: property.title,
     area: property.location,
     image: property.imageUrl,
+    status: property.status,
     href: `/developments/property/${property.id}`,
   }));
   const allDevelopmentCards = [
-    ...developments.map(({ title, area, image, href }) => ({ title, area, image, href })),
+    ...developments.map(({ title, area, image, status, href }) => ({ title, area, image, status, href })),
     ...managedDevelopmentCards,
   ];
 
@@ -118,6 +124,7 @@ function HomePage() {
                     <a href={href} onClick={closeMenu}>{label}</a>
                     <div className="nav-dropdown-menu">
                       <a href="/developments/emerald-bay" onClick={closeMenu}>Emerald Bay</a>
+                      <a href="/developments/rp-residency-lavington" onClick={closeMenu}>RP Residency Lavington</a>
                       {managedProperties.map((property) => (
                         <a key={property.id} href={`/developments/property/${property.id}`} onClick={closeMenu}>{property.title}</a>
                       ))}
@@ -135,9 +142,17 @@ function HomePage() {
           <p className="hero-kicker">HGI Properties <span /> Nairobi, Kenya</p>
           <h1>Exceptional<br />Developments.<br /><span>Prime Nairobi<br />Locations.</span></h1>
           <p className="hero-copy">Thoughtfully designed spaces in Nairobi’s sought-after neighbourhoods.</p>
-          <div className="hero-actions">
-            <a className="button-gold" href="/developments/emerald-bay">Discover Emerald Bay <ArrowRight size={13} /></a>
-            <a className="button-outline" href="#developments">All developments</a>
+          <div className="hero-featured-properties" aria-label="Featured properties">
+            <a className="hero-property-card" href="/developments/emerald-bay">
+              <span>Featured residence</span>
+              <strong>Emerald Bay</strong>
+              <small>Kileleshwa, Nairobi <ArrowRight size={12} /></small>
+            </a>
+            <a className="hero-property-card" href="/developments/rp-residency-lavington">
+              <span>New development</span>
+              <strong>RP Residency</strong>
+              <small>Lavington, Nairobi <ArrowRight size={12} /></small>
+            </a>
           </div>
         </div>
         {heroVideoOpen && (
@@ -164,11 +179,12 @@ function HomePage() {
           {developmentError && <p className="development-load-error" role="alert">{developmentError}</p>}
           <div className="development-grid">
             {allDevelopmentCards.map((project) => (
-              <article className="development-card" key={project.href}>
+              <article className={'development-card' + (project.status === 'Coming soon' ? ' development-coming-soon' : '')} key={project.href}>
                 <a className="development-photo" href={project.href} aria-label={'View ' + project.title}>
                   {project.image
                     ? <img src={project.image} alt={project.area + ' development'} loading="lazy" />
                     : <span className="development-image-placeholder" role="img" aria-label="Development image unavailable"><Building2 size={28} /></span>}
+                  {project.status === 'Coming soon' && <span className="development-status">Coming soon</span>}
                 </a>
                 <div className="development-body">
                   <h3>{project.title}</h3>
@@ -187,30 +203,6 @@ function HomePage() {
           <div className="impact-item"><House className="impact-icon" size={25} /><div><div className="impact-value">250+</div><div className="impact-label">Homes</div></div></div>
           <div className="impact-item"><Compass className="impact-icon" size={25} /><div><div className="impact-value">35,000+</div><div className="impact-label">m² Developed</div></div></div>
           <div className="impact-item"><MapPin className="impact-icon" size={25} /><div><div className="impact-value">6+</div><div className="impact-label">Locations</div></div></div>
-        </div>
-      </section>
-
-      <section className="locations" id="locations">
-        <div className="container">
-          <div className="section-head home-section-head">
-            <div>
-              <p className="section-label">Our Locations</p>
-              <h2>Prime Locations</h2>
-            </div>
-            <a className="text-link" href="#locations">Explore all locations <ArrowRight size={13} /></a>
-          </div>
-          <div className="location-grid">
-            {locations.map((location) => (
-              <a className="location-card" href={location.title === 'KILELESHWA' ? '/developments/kileleshwa-apartments' : '#developments'} key={location.title}>
-                <img className="location-image" src={location.image} alt={location.title + ' neighbourhood in Nairobi'} loading="lazy" />
-                <div className="location-content">
-                  <h3>{location.title}</h3>
-                  <p>{location.body}</p>
-                  <span className="location-arrow" aria-hidden="true"><ArrowRight size={12} /></span>
-                </div>
-              </a>
-            ))}
-          </div>
         </div>
       </section>
 

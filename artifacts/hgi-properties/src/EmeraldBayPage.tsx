@@ -194,7 +194,6 @@ export default function EmeraldBayPage() {
             <a href="/">Home</a>
             <a href="/#featured">About</a>
             <a className="active" href="/#developments" aria-current="page">Our Developments</a>
-            <a href="/#locations">Locations</a>
             <a href="/#contact">Contact</a>
             <a className="nav-cta" href="#emerald-enquiry" onClick={closeMenu}>Book a viewing <ArrowRight size={12} /></a>
           </nav>

@@ -7,14 +7,21 @@ import type { ManagedProperty } from './propertyTypes';
 
 type ManagedPropertyPageProps = {
   propertyId: number;
+  staticProperty?: ManagedProperty;
 };
 
-export default function ManagedPropertyPage({ propertyId }: ManagedPropertyPageProps) {
-  const [property, setProperty] = useState<ManagedProperty | null>(null);
+export default function ManagedPropertyPage({ propertyId, staticProperty }: ManagedPropertyPageProps) {
+  const [property, setProperty] = useState<ManagedProperty | null>(staticProperty ?? null);
   const [error, setError] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (staticProperty) {
+      setProperty(staticProperty);
+      setError('');
+      return;
+    }
+
     let active = true;
     fetch(`/api/properties/${propertyId}`)
       .then(async (response) => {
@@ -31,7 +38,7 @@ export default function ManagedPropertyPage({ propertyId }: ManagedPropertyPageP
         if (active) setError(loadError instanceof Error ? loadError.message : 'This development could not be loaded.');
       });
     return () => { active = false; };
-  }, [propertyId]);
+  }, [propertyId, staticProperty]);
 
   useEffect(() => {
     if (property) document.title = `${property.title} | HGI Properties`;
@@ -63,7 +70,6 @@ export default function ManagedPropertyPage({ propertyId }: ManagedPropertyPageP
             <a href="/">Home</a>
             <a href="/#featured">About</a>
             <a className="active" href="/#developments" aria-current="page">Our Developments</a>
-            <a href="/#locations">Locations</a>
             <a href="/#contact">Contact</a>
             <a className="nav-cta" href={enquiryHref} onClick={() => setMenuOpen(false)}>Enquire now <ArrowRight size={12} /></a>
           </nav>

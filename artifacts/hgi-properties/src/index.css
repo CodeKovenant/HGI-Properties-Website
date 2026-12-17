@@ -953,6 +953,12 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .hero-copy { max-width: 410px; margin: 0; color: rgba(255,255,255,.88); font-size: 16px; line-height: 1.55; }
 .hgi-home-redesign .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hgi-home-redesign .hero-actions .button-gold, .hgi-home-redesign .hero-actions .button-outline { min-height: 42px; padding-inline: 17px; font-size: 11px; }
+.hgi-home-redesign .hero-featured-properties { position: absolute; right: 32px; bottom: 42px; display: grid; grid-template-columns: repeat(2, minmax(150px, 190px)); gap: 10px; }
+.hgi-home-redesign .hero-property-card { min-height: 118px; display: flex; flex-direction: column; justify-content: flex-end; padding: 15px; color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.24); background: rgba(7,24,31,.82); backdrop-filter: blur(8px); }
+.hgi-home-redesign .hero-property-card:hover { border-color: #d9bb75; background: rgba(7,24,31,.92); }
+.hgi-home-redesign .hero-property-card > span { margin-bottom: 9px; color: #d9bb75; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hgi-home-redesign .hero-property-card strong { font: 600 18px/1.15 var(--app-font-serif); }
+.hgi-home-redesign .hero-property-card small { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; color: rgba(255,255,255,.78); font-size: 9px; }
 .hgi-home-redesign .button-gold { background: linear-gradient(120deg,#d9bc78,#b8944e); color: #102832; }
 .hgi-home-redesign .button-gold:hover { background: #dfc483; }
 .hgi-home-redesign .developments { padding: 34px 0 38px; background: #fbfaf6; }
@@ -1055,6 +1061,11 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .hero-copy { max-width: 340px; font-size: 13px; line-height: 1.45; }
   .hgi-home-redesign .hero-actions { gap: 7px; margin-top: 14px; }
   .hgi-home-redesign .hero-actions .button-gold, .hgi-home-redesign .hero-actions .button-outline { min-height: 33px; padding-inline: 9px; font-size: 9px; }
+  .hgi-home-redesign .hero-featured-properties { left: 18px; right: 18px; bottom: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .hgi-home-redesign .hero-property-card { min-height: 72px; padding: 9px 10px; }
+  .hgi-home-redesign .hero-property-card > span { margin-bottom: 5px; font-size: 7px; }
+  .hgi-home-redesign .hero-property-card strong { font-size: 14px; }
+  .hgi-home-redesign .hero-property-card small { margin-top: 5px; font-size: 8px; }
   .hgi-home-redesign .developments { padding: 22px 0 24px; }
   .hgi-home-redesign .home-section-head { gap: 8px; margin-bottom: 12px; }
   .hgi-home-redesign .section-label { font-size: 9px; }
@@ -1188,6 +1199,32 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 
 /* Navigation spacing polish: give each horizontal link more room */
 .hgi-home-redesign .nav-links { column-gap: clamp(20px, 2.2vw, 32px); }
+
+.floating-whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1000;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 2px solid rgba(255,255,255,.9);
+  border-radius: 24px;
+  color: #fff;
+  background: #25d366;
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.floating-whatsapp:hover { background: #1ebe5a; }
+@media (max-width: 640px) {
+  .floating-whatsapp { right: 14px; bottom: 14px; min-height: 44px; padding: 0 12px; }
+  .floating-whatsapp span { display: none; }
+}
+
 @media (max-width: 900px) {
   .hgi-home-redesign .nav-links { column-gap: 18px; }
 }
@@ -1294,6 +1331,10 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 }
 .hgi-home-redesign .development-photo img { transition: transform .65s ease, filter .35s ease; }
 .hgi-home-redesign .development-card:hover .development-photo img { transform: scale(1.035); }
+.hgi-home-redesign .development-coming-soon .development-photo img { opacity: .05; filter: grayscale(.35) brightness(.65); }
+.hgi-home-redesign .development-coming-soon .development-photo { background: #10242b; }
+.hgi-home-redesign .development-coming-soon .development-status { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; color: #fff; background: rgba(8,24,31,.28); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hgi-home-redesign .development-coming-soon .development-view { color: #9a8a62; }
 .hgi-home-redesign .location-card {
   border: 1px solid rgba(255,255,255,.22);
   border-radius: 5px;
