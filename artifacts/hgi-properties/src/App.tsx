@@ -152,7 +152,7 @@ function HomePage() {
                     <a href={href} onClick={closeMenu}>{label}</a>
                     <div className="nav-dropdown-menu">
                       <a href="/developments/emerald-bay" onClick={closeMenu}>Emerald Bay</a>
-                      <a href="/developments/rp-residency-lavington" onClick={closeMenu}>RP Residency Lavington</a>
+                      <a href="/developments/rp-residency-lavington" onClick={closeMenu}>RP Residency</a>
                       {managedProperties.map((property) => (
                         <a key={property.id} href={`/developments/property/${property.id}`} onClick={closeMenu}>{property.title}</a>
                       ))}

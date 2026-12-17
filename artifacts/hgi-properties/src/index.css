@@ -935,25 +935,25 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 
 /* Screenshot-led HGI homepage refresh */
 .hgi-home-redesign { overflow: visible; min-height: 100vh; background: var(--paper); color: var(--navy); }
-.hgi-home-redesign .topbar { position: sticky; top: 0; z-index: 40; height: 68px; background: var(--navy); }
+.hgi-home-redesign .topbar { position: sticky; top: 0; z-index: 40; height: 68px; background: #f8f7f2; }
 .hgi-home-redesign .nav-inner { width: min(1220px, calc(100% - 56px)); }
 .hgi-home-redesign .brand { min-width: 0; }
 .hgi-home-redesign .brand-logo { height: 43px; width: auto; max-width: 150px; }
 .hgi-home-redesign .nav-links { gap: clamp(14px, 2vw, 28px); }
-.hgi-home-redesign .nav-links a { color: rgba(255,255,255,.9); font-size: 13px; }
-.hgi-home-redesign .nav-links a:hover, .hgi-home-redesign .nav-links a:focus-visible { color: #e1c681; }
+.hgi-home-redesign .nav-links a { color: #102832; font-size: 13px; }
+.hgi-home-redesign .nav-links a:hover, .hgi-home-redesign .nav-links a:focus-visible { color: #a9823f; }
 .hgi-home-redesign .nav-links .nav-cta { min-height: 38px; padding: 0 15px; background: var(--gold); color: var(--navy); font-size: 11px; }
 .hgi-home-redesign .nav-links .nav-cta:hover { background: #d4b66f; }
 .hgi-home-redesign .menu-toggle { display: none; }
 .hgi-home-redesign .hero { height: clamp(430px, 43vw, 590px); min-height: 410px; background-image: none; overflow: hidden; }
 .hgi-home-redesign .hero-image { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; animation: hero-image-in .55s ease both; }
-.hgi-home-redesign .hero::before { z-index: 1; background: linear-gradient(90deg, rgba(6,19,26,.88) 0%, rgba(8,22,28,.70) 34%, rgba(8,22,28,.18) 57%, transparent 74%); }
+.hgi-home-redesign .hero::before { z-index: 1; background: linear-gradient(90deg, rgba(248,247,242,.96) 0%, rgba(248,247,242,.88) 36%, rgba(248,247,242,.38) 61%, rgba(248,247,242,.04) 82%); }
 .hgi-home-redesign .hero-content { z-index: 2; width: min(1220px, calc(100% - 64px)); padding: 30px 0; }
 .hgi-home-redesign .hero-slide-copy { max-width: 610px; }
-.hgi-home-redesign .hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #e4ca86; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hgi-home-redesign .hero-kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: #a9823f; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .hgi-home-redesign .hero-kicker span { width: 22px; height: 1px; background: currentColor; }
-.hgi-home-redesign .hero h1 { max-width: 570px; margin: 0 0 17px; color: #fff; font: 500 clamp(43px, 5vw, 66px)/1.01 var(--app-font-serif); letter-spacing: -.035em; }
-.hgi-home-redesign .hero-copy { max-width: 410px; margin: 0; color: rgba(255,255,255,.88); font-size: 16px; line-height: 1.55; }
+.hgi-home-redesign .hero h1 { max-width: 570px; margin: 0 0 17px; color: #102832; font: 500 clamp(43px, 5vw, 66px)/1.01 var(--app-font-serif); letter-spacing: -.035em; }
+.hgi-home-redesign .hero-copy { max-width: 410px; margin: 0; color: #263b40; font-size: 16px; line-height: 1.55; }
 .hgi-home-redesign .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hgi-home-redesign .hero-actions .button-gold, .hgi-home-redesign .hero-actions .button-outline { min-height: 42px; padding-inline: 17px; font-size: 11px; }
 .hgi-home-redesign .hero-slider-controls { position: absolute; right: 0; bottom: 31px; display: flex; align-items: center; gap: 13px; }
@@ -1061,7 +1061,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .container { width: calc(100% - 28px); }
   .hgi-home-redesign .hero { height: clamp(390px,78vw,490px); min-height: 390px; }
   .hgi-home-redesign .hero-image { object-position: 58% center; }
-  .hgi-home-redesign .hero::before { background: linear-gradient(90deg,rgba(5,19,26,.9) 0%,rgba(5,19,26,.72) 38%,rgba(5,19,26,.28) 65%,transparent 86%); }
+  .hgi-home-redesign .hero::before { background: linear-gradient(90deg,rgba(248,247,242,.96) 0%,rgba(248,247,242,.88) 48%,rgba(248,247,242,.48) 72%,rgba(248,247,242,.12) 100%); }
   .hgi-home-redesign .hero-content { width: calc(100% - 36px); padding: 25px 0 76px; }
   .hgi-home-redesign .hero-slide-copy { max-width: 420px; }
   .hgi-home-redesign .hero-kicker { max-width: 100%; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; font-size: 8px; }
