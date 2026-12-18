@@ -2372,7 +2372,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .nav-links > a:not(.nav-cta),
 .hgi-home-redesign .nav-dropdown > a {
   color: rgba(255,255,255,.92);
-  font-size: 20px !important;
+  font-size: 14px !important;
   letter-spacing: 0;
 }
 .hgi-home-redesign .nav-dropdown > a.active { position: relative; color: #d3b66d; }
@@ -2390,7 +2390,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   padding: 0 25px;
   background: #c9aa63;
   color: #102832;
-  font-size: 20px !important;
+  font-size: 14px !important;
   font-weight: 400;
   letter-spacing: .02em;
   text-transform: none;
@@ -2398,7 +2398,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
 .hgi-home-redesign .nav-links .nav-cta:hover { background: #d9bc78; }
 .hgi-home-redesign .nav-dropdown-menu a {
   color: rgba(255,255,255,.92) !important;
-  font-size: 15px !important;
+  font-size: 14px !important;
 }
 .hgi-home-redesign .nav-dropdown-menu a:hover,
 .hgi-home-redesign .nav-dropdown-menu a:focus-visible { color: #d3b66d !important; }
@@ -2413,8 +2413,8 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .brand-logo { width: auto; height: 48px; }
   .hgi-home-redesign .nav-links { gap: 14px; }
   .hgi-home-redesign .nav-links > a:not(.nav-cta),
-  .hgi-home-redesign .nav-dropdown > a { font-size: 13px !important; }
-  .hgi-home-redesign .nav-links .nav-cta { min-height: 42px; padding: 0 12px; font-size: 13px !important; }
+  .hgi-home-redesign .nav-dropdown > a { font-size: 14px !important; }
+  .hgi-home-redesign .nav-links .nav-cta { min-height: 42px; padding: 0 12px; font-size: 14px !important; }
   .hgi-home-redesign .nav-dropdown > a.active::after { bottom: -10px; }
 }
 
@@ -2424,10 +2424,10 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .brand-logo { width: auto; height: 39px; }
   .hgi-home-redesign .nav-links { top: 62px; }
   .hgi-home-redesign .nav-links > a:not(.nav-cta),
-  .hgi-home-redesign .nav-dropdown > a { font-size: 13px !important; }
+  .hgi-home-redesign .nav-dropdown > a { font-size: 14px !important; }
   .hgi-home-redesign .nav-dropdown > a.active::after { display: none; }
-  .hgi-home-redesign .nav-dropdown-menu a { font-size: 12px !important; }
-  .hgi-home-redesign .nav-links .nav-cta { min-height: 42px; padding: 0 11px; font-size: 13px !important; }
+  .hgi-home-redesign .nav-dropdown-menu a { font-size: 14px !important; }
+  .hgi-home-redesign .nav-links .nav-cta { min-height: 42px; padding: 0 11px; font-size: 14px !important; }
   .hgi-home-redesign .hero::before {
     background: linear-gradient(90deg, rgba(5,19,25,.96), rgba(7,23,29,.88) 65%, rgba(8,24,29,.62)),
       linear-gradient(0deg, rgba(6,19,26,.42), transparent 55%);
