@@ -2375,16 +2375,7 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   font-size: 14px !important;
   letter-spacing: 0;
 }
-.hgi-home-redesign .nav-dropdown > a.active { position: relative; color: #d3b66d; }
-.hgi-home-redesign .nav-dropdown > a.active::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -17px;
-  left: 0;
-  height: 2px;
-  background: #d3b66d;
-}
+.hgi-home-redesign .nav-dropdown > a.active { color: #d3b66d; }
 .hgi-home-redesign .nav-links .nav-cta {
   min-height: 54px;
   padding: 0 25px;
@@ -2415,7 +2406,6 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .nav-links > a:not(.nav-cta),
   .hgi-home-redesign .nav-dropdown > a { font-size: 14px !important; }
   .hgi-home-redesign .nav-links .nav-cta { min-height: 42px; padding: 0 12px; font-size: 14px !important; }
-  .hgi-home-redesign .nav-dropdown > a.active::after { bottom: -10px; }
 }
 
 @media (max-width: 640px) {
@@ -2425,7 +2415,6 @@ h2 { font: 500 29px/1.13 var(--app-font-serif); color: var(--navy); letter-spaci
   .hgi-home-redesign .nav-links { top: 62px; }
   .hgi-home-redesign .nav-links > a:not(.nav-cta),
   .hgi-home-redesign .nav-dropdown > a { font-size: 14px !important; }
-  .hgi-home-redesign .nav-dropdown > a.active::after { display: none; }
   .hgi-home-redesign .nav-dropdown-menu a { font-size: 14px !important; }
   .hgi-home-redesign .nav-links .nav-cta { min-height: 42px; padding: 0 11px; font-size: 14px !important; }
   .hgi-home-redesign .hero::before {
