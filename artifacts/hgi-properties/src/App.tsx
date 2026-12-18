@@ -16,7 +16,7 @@ import ManagedPropertyPage from './ManagedPropertyPage';
 import type { ManagedProperty } from './propertyTypes';
 
 const navItems = [
-  ['Home', '#home'], ['About', '#featured'], ['Developments', '#developments'],
+  ['Home', '#home'], ['About', '#featured'], ['Our Developments', '#developments'],
   ['Contact', '#contact'],
 ];
 
@@ -147,9 +147,9 @@ function HomePage() {
           </button>
           <nav id="main-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
             {navItems.map(([label, href]) => (
-              label === 'Developments'
+              label === 'Our Developments'
                 ? <div className="nav-dropdown" key={href}>
-                    <a href={href} onClick={closeMenu}>{label}</a>
+                    <a className="active" href={href} onClick={closeMenu} aria-current="page">{label}</a>
                     <div className="nav-dropdown-menu">
                       <a href="/developments/emerald-bay" onClick={closeMenu}>Emerald Bay</a>
                       <a href="/developments/rp-residency-lavington" onClick={closeMenu}>RP Residency</a>
@@ -160,7 +160,7 @@ function HomePage() {
                   </div>
                 : <a key={href} href={href} onClick={closeMenu} aria-current={href === '#home' ? 'page' : undefined}>{label}</a>
             ))}
-            <a className="nav-cta" href="#contact" onClick={closeMenu}>Enquire now <ArrowRight size={12} /></a>
+            <a className="nav-cta" href="#contact" onClick={closeMenu}>Book a viewing <ArrowRight size={12} /></a>
           </nav>
         </div>
       </header>
